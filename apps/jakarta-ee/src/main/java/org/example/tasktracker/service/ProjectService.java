@@ -1,0 +1,21 @@
+package org.example.tasktracker.service;
+
+import java.util.List;
+
+import org.example.tasktracker.model.Project;
+
+import jakarta.ejb.Stateless;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
+@Stateless
+public class ProjectService {
+    @PersistenceContext(unitName = "taskTrackerPU")
+    private EntityManager entityManager;
+
+    public List<Project> findAll() {
+        return entityManager
+        .createQuery("SELECT p FROM Project p ORDER BY p.id", Project.class)
+        .getResultList();
+    }
+}
