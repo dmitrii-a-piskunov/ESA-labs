@@ -26,4 +26,8 @@ public class ProjectService {
         Project project = new Project(name.strip(), description);
         entityManager.persist(project);
     }
+
+    public Project findById(Integer id) {
+        return entityManager.find(Project.class, id);
+    }
 }

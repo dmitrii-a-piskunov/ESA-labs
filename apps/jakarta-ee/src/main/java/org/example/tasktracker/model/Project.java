@@ -22,7 +22,15 @@ public class Project {
 
     protected Project() {}
 
+    public Integer getId() {
+        return id;
+    }
+
     public String getName() {
         return name;
+    }
+
+    public String getDescription() {
+        return description;
     }
 }

@@ -20,8 +20,34 @@ public class ProjectServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
         response.setContentType("text/plain;charset=UTF-8");
+        String idParam = request.getParameter("id");
+
+        if (idParam != null) {
+            int id;
+            try {
+                id = Integer.parseInt(idParam);
+            } catch (NumberFormatException e) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Некорректный id проекта");
+                return;
+            }
+
+            if (id <= 0) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "id проекта должен быть положительным");
+                return;
+            }
+
+            Project project = projectService.findById(id);
+            if (project == null) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Проект не найден");
+                return;
+            }
+
+            response.getWriter().println(project.getId() + " - " + project.getName());
+            return;
+        }
+
         for (Project project : projectService.findAll()) {
-            response.getWriter().println(project.getName());
+            response.getWriter().println(project.getId() + " - " + project.getName());
         }
     }
 
