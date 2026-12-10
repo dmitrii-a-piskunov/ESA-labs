@@ -18,4 +18,12 @@ public class ProjectService {
         .createQuery("SELECT p FROM Project p ORDER BY p.id", Project.class)
         .getResultList();
     }
+
+    public void create(String name, String description) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Название проекта обязательно");
+        }
+        Project project = new Project(name.strip(), description);
+        entityManager.persist(project);
+    }
 }

@@ -24,4 +24,18 @@ public class ProjectServlet extends HttpServlet {
             response.getWriter().println(project.getName());
         }
     }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        request.setCharacterEncoding("UTF-8");
+        String name = request.getParameter("name");
+        String description = request.getParameter("description");
+        if (name == null || name.isBlank()) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Название проекта обязательно");
+            return;
+        }
+        projectService.create(name, description);
+        response.sendRedirect(request.getContextPath() + "/projects");
+    }
 }
