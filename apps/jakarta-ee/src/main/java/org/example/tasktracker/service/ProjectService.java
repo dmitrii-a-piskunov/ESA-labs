@@ -43,4 +43,24 @@ public class ProjectService {
         project.setDescription(description);
         return true;
     }
+
+    public enum DeleteResult {
+        NOT_FOUND,
+        PROTECTED,
+        DELETED
+    }
+
+    public DeleteResult delete(Integer id) {
+        Project project = entityManager.find(Project.class, id);
+        if (project == null) {
+            return DeleteResult.NOT_FOUND;
+        }
+
+        if (project.isInbox()) {
+            return DeleteResult.PROTECTED;
+        }
+
+        entityManager.remove(project);
+        return DeleteResult.DELETED;
+    }
 }
