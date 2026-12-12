@@ -61,7 +61,8 @@ public class TaskServlet extends HttpServlet {
         }
         
         for (Task task : tasks) {
-            response.getWriter().println(task.getId() + " - " + task.getName() + " - " + task.getStatus());
+            String statusLabel = task.isCompleted() ? "Выполнена" : "Не завершена";
+            response.getWriter().println(task.getId() + " - " + task.getName() + " - " + statusLabel);
         }
     }
 }

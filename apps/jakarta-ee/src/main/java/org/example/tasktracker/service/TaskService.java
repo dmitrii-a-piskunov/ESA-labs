@@ -35,4 +35,23 @@ public class TaskService {
         entityManager.persist(task);
         return true;
     }
+
+    public boolean update(Integer id, String name, String description, boolean completed) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Название задачи обязательно");
+        }
+        Task task = entityManager.find(Task.class, id);
+        if (task == null) {
+            return false;
+        }
+
+        task.setName(name.strip());
+        task.setDescription(description);
+        task.setCompleted(completed);
+        return true;
+    }
+
+    public Task findById(Integer id) {
+        return entityManager.find(Task.class, id);
+    }
 }

@@ -16,7 +16,7 @@ public class Task {
     private Integer id;
     private String name;
     private String description;
-    private String status;
+    private boolean completed;
     @ManyToOne(optional = false)
     @JoinColumn(name = "project_id", nullable = false)
     private Project project;
@@ -25,7 +25,6 @@ public class Task {
         this.name = name;
         this.description = description;
         this.project = project;
-        this.status = "В процессе";
     }
 
     protected Task() {}
@@ -38,7 +37,23 @@ public class Task {
         return name;
     }
 
-    public String getStatus() {
-        return status;
+    public String getDescription() {
+        return description;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
     }
 }
