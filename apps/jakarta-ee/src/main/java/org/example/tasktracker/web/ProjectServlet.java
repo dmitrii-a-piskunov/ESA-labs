@@ -6,6 +6,7 @@ import org.example.tasktracker.model.Project;
 import org.example.tasktracker.service.ProjectService;
 
 import jakarta.ejb.EJB;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,8 +19,7 @@ public class ProjectServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws IOException {
-        response.setContentType("text/plain;charset=UTF-8");
+            throws ServletException, IOException {
         String idParam = request.getParameter("id");
 
         if (idParam != null) {
@@ -42,13 +42,14 @@ public class ProjectServlet extends HttpServlet {
                 return;
             }
 
+            response.setContentType("text/plain;charset=UTF-8");
             response.getWriter().println(project.getId() + " - " + project.getName());
             return;
         }
 
-        for (Project project : projectService.findAll()) {
-            response.getWriter().println(project.getId() + " - " + project.getName());
-        }
+        request.setAttribute("projects", projectService.findAll());
+        request.getRequestDispatcher("/WEB-INF/views/projects.jsp")
+                .forward(request, response);
     }
 
     @Override
