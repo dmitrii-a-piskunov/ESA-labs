@@ -30,4 +30,17 @@ public class ProjectService {
     public Project findById(Integer id) {
         return entityManager.find(Project.class, id);
     }
+
+    public boolean update(Integer id, String name, String description) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Название проекта обязательно");
+        }
+        Project project = entityManager.find(Project.class, id);
+        if (project == null) {
+            return false;
+        }
+        project.setName(name.strip());
+        project.setDescription(description);
+        return true;
+    }
 }

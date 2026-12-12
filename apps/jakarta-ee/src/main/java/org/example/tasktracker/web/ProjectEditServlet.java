@@ -1,0 +1,95 @@
+package org.example.tasktracker.web;
+
+import java.io.IOException;
+
+import org.example.tasktracker.model.Project;
+import org.example.tasktracker.service.ProjectService;
+
+import jakarta.ejb.EJB;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/projects/edit")
+public class ProjectEditServlet extends HttpServlet {
+    @EJB
+    private ProjectService projectService;
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String idParam = request.getParameter("id");
+
+        if (idParam == null) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Укажите id проекта");
+            return;
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(idParam);
+        } catch (NumberFormatException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Некорректный id проекта");
+            return;
+        }
+
+        if (id <= 0) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "id проекта должен быть положительным");
+            return;
+        }
+
+        Project project = projectService.findById(id);
+        if (project == null) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Проект не найден");
+            return;
+        }
+
+        request.setAttribute("project", project);
+        request.getRequestDispatcher("/WEB-INF/views/project-edit.jsp")
+                .forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        request.setCharacterEncoding("UTF-8");
+        String idParam = request.getParameter("id");
+
+        if (idParam == null) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Укажите id проекта");
+            return;
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(idParam);
+        } catch (NumberFormatException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Некорректный id проекта");
+            return;
+        }
+
+        if (id <= 0) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "id проекта должен быть положительным");
+            return;
+        }
+
+        String name = request.getParameter("name");
+        String description = request.getParameter("description");
+
+        if (name == null || name.isBlank()) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Название проекта обязательно");
+            return;
+        }
+
+        boolean updated = projectService.update(id, name, description);
+
+        if (!updated) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Проект не найден");
+            return;
+        }
+
+        response.sendRedirect(request.getContextPath() + "/projects");
+    }
+}
