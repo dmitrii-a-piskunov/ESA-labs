@@ -21,6 +21,15 @@ public class Task {
     @JoinColumn(name = "project_id", nullable = false)
     private Project project;
 
+    public Task(String name, String description, Project project) {
+        this.name = name;
+        this.description = description;
+        this.project = project;
+        this.status = "В процессе";
+    }
+
+    protected Task() {}
+
     public Integer getId() {
         return id;
     }
