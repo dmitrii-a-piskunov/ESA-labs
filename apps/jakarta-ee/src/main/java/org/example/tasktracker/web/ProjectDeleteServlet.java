@@ -47,9 +47,8 @@ public class ProjectDeleteServlet extends HttpServlet {
         }
 
         if (project.isInbox()) {
-            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-            response.setContentType("text/plain;charset=UTF-8");
-            response.getWriter().println("Проект «Входящие» удалить нельзя");
+            request.setAttribute("errorMessage", "Проект «Входящие» удалить нельзя");
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
 
@@ -87,9 +86,8 @@ public class ProjectDeleteServlet extends HttpServlet {
             return;
         }
         if (result == ProjectService.DeleteResult.PROTECTED) {
-            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-            response.setContentType("text/plain;charset=UTF-8");
-            response.getWriter().println("Проект «Входящие» удалить нельзя");
+            request.setAttribute("errorMessage", "Проект «Входящие» удалить нельзя");
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
         if (result == ProjectService.DeleteResult.DELETED) {
