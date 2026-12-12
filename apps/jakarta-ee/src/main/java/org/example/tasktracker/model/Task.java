@@ -41,6 +41,10 @@ public class Task {
         return description;
     }
 
+    public Project getProject() {
+        return project;
+    }
+
     public boolean isCompleted() {
         return completed;
     }

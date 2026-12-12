@@ -54,4 +54,15 @@ public class TaskService {
     public Task findById(Integer id) {
         return entityManager.find(Task.class, id);
     }
+
+    public Integer delete(Integer id) {
+        Task task = entityManager.find(Task.class, id);
+        if (task == null) {
+            return null;
+        }
+
+        Integer projectId = task.getProject().getId();
+        entityManager.remove(task);
+        return projectId;
+    }
 }
