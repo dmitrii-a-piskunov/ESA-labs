@@ -26,7 +26,8 @@ public class TaskServlet extends HttpServlet {
         String projectIdParam = request.getParameter("projectId");
         
         if (projectIdParam == null) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Укажите id проекта");
+            request.setAttribute("errorMessage", "Укажите id проекта");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -34,17 +35,20 @@ public class TaskServlet extends HttpServlet {
         try {
             projectId = Integer.parseInt(projectIdParam);
         } catch (NumberFormatException e) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Некорректный id проекта");
+            request.setAttribute("errorMessage", "Некорректный id проекта");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
         if (projectId <= 0) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "id проекта должен быть положительным");
+            request.setAttribute("errorMessage", "id проекта должен быть положительным");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
         if (projectService.findById(projectId) == null) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Проект не найден");
+            request.setAttribute("errorMessage", "Проект не найден");
+            response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
 
