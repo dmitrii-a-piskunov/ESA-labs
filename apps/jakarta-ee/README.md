@@ -1,6 +1,67 @@
 # Практика №1 — Task Tracker
 
-Ручной запуск без IDE (Windows, PowerShell).
+## Быстрый запуск через Docker Compose
+
+### Что установить
+
+- **Git** — чтобы клонировать репозиторий.
+- **Docker Desktop** (Windows/macOS) или **Docker Engine с плагином Docker Compose** (Linux). На Windows использовать режим Linux-контейнеров.
+
+Для первой сборки нужен интернет. Отдельно устанавливать JDK, Maven, GlassFish и PostgreSQL не нужно.
+
+### Как запустить
+
+1. Запустить Docker, клонировать репозиторий и перейти в каталог приложения:
+
+   ```sh
+   git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
+   cd ESA-labs/apps/jakarta-ee
+   ```
+
+2. Создать файл `ESA-labs/apps/jakarta-ee/.env` с двумя случайными паролями. Выбрать команду для своей оболочки. Если файл уже есть, команда его не изменит.
+
+   **PowerShell:**
+
+   ```powershell
+   if (-not (Test-Path .env)) {
+       @(
+           "POSTGRES_PASSWORD=$([guid]::NewGuid().ToString('N'))"
+           "TASK_TRACKER_APP_PASSWORD=$([guid]::NewGuid().ToString('N'))"
+       ) | Set-Content -Path .env -Encoding Ascii
+   }
+   ```
+
+   **Bash / Zsh:**
+
+   ```sh
+   if [ ! -e .env ]; then
+       (
+           umask 077
+           printf 'POSTGRES_PASSWORD=%s\nTASK_TRACKER_APP_PASSWORD=%s\n' \
+               "$(od -An -N 24 -tx1 /dev/urandom | tr -d '[:space:]')" \
+               "$(od -An -N 24 -tx1 /dev/urandom | tr -d '[:space:]')" > .env
+       )
+   fi
+   ```
+
+   Файл `.env` исключён из Git.
+
+3. Собрать и запустить контейнеры:
+
+   ```sh
+   docker compose up -d --build
+   docker compose logs -f app
+   ```
+
+4. Дождаться в логах строки `Loading application task-tracker done` после финального запуска GlassFish и открыть [Мои проекты](http://localhost:8081/task-tracker/projects). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
+
+### Как остановить
+
+Выполнить `docker compose down` из `apps/jakarta-ee`. Данные сохранятся в томе PostgreSQL. При первом запуске с пустым томом схема, демонстрационные данные и прикладная роль создаются автоматически.
+
+## Ручной запуск
+
+Без IDE (Windows, PowerShell).
 
 ## 1. Подготовить окружение
 
