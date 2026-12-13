@@ -20,7 +20,10 @@
                         <c:url var="tasksUrl" value="/tasks">
                             <c:param name="projectId" value="${project.id}"/>
                         </c:url>
-                        <a href="${tasksUrl}"><c:out value="${project.name}"/></a>
+                        <a class="project-link" href="${tasksUrl}">
+                            <c:out value="${project.name}"/>
+                            <span aria-hidden="true">→</span>
+                        </a>
                     </div>
 
                     <div class="item-actions">
