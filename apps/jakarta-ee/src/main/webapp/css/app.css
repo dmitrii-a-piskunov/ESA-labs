@@ -1,0 +1,28 @@
+body {
+    margin: 0;
+    padding: 1.5rem;
+    font-family: system-ui, sans-serif;
+    color: #172033;
+    background: #f3f5f9;
+}
+
+.form-card {
+    max-width: 32rem;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 12px rgb(23 32 51 / 10%);
+}
+
+.form-card form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.form-card textarea {
+    resize: vertical;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
