@@ -47,7 +47,8 @@ body {
 }
 
 .form-card input[type="text"],
-.form-card textarea {
+.form-card textarea,
+.form-card button[type="submit"] {
     min-width: 0;
     padding: 0.6rem 0.75rem;
     border: 1px solid #8794a8;
@@ -56,6 +57,17 @@ body {
     box-sizing: border-box;
     line-height: 1.4;
     min-height: calc(1.4em + 1.2rem + 2px);
+}
+
+.form-card button[type="submit"] {
+    background: #e8edf5;
+    color: #172033;
+    border-color: #8794a8;
+    cursor: pointer;
+}
+
+.form-card button[type="submit"]:hover {
+    background: #dbe4f2;
 }
 
 .checkbox-row {
