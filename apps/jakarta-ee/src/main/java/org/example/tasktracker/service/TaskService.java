@@ -16,9 +16,9 @@ public class TaskService {
 
     public List<Task> findByProjectId(Integer projectId) {
         return entityManager
-        .createQuery("SELECT t FROM Task t WHERE t.project.id = :projectId ORDER BY t.id", Task.class)
-        .setParameter("projectId", projectId)
-        .getResultList();
+                .createQuery("SELECT t FROM Task t WHERE t.project.id = :projectId ORDER BY t.id", Task.class)
+                .setParameter("projectId", projectId)
+                .getResultList();
     }
 
     public boolean create(Integer projectId, String name, String description) {
@@ -34,6 +34,10 @@ public class TaskService {
         Task task = new Task(name.strip(), description, project);
         entityManager.persist(task);
         return true;
+    }
+
+    public Task findById(Integer id) {
+        return entityManager.find(Task.class, id);
     }
 
     public Integer update(Integer id, String name, String description, boolean completed) {
@@ -56,15 +60,11 @@ public class TaskService {
         if (task == null) {
             return null;
         }
-        
+
         task.setCompleted(completed);
 
         Integer projectId = task.getProject().getId();
         return projectId;
-    }
-
-    public Task findById(Integer id) {
-        return entityManager.find(Task.class, id);
     }
 
     public Integer delete(Integer id) {

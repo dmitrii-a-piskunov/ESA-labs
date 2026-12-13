@@ -26,7 +26,7 @@ public class TaskServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String projectIdParam = request.getParameter("projectId");
-        
+
         if (projectIdParam == null) {
             request.setAttribute("errorMessage", "Укажите id проекта");
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);

@@ -15,8 +15,8 @@ public class ProjectService {
 
     public List<Project> findAll() {
         return entityManager
-        .createQuery("SELECT p FROM Project p ORDER BY p.id", Project.class)
-        .getResultList();
+                .createQuery("SELECT p FROM Project p ORDER BY p.id", Project.class)
+                .getResultList();
     }
 
     public void create(String name, String description) {
