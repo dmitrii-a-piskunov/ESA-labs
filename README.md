@@ -6,7 +6,7 @@
 
 **Task Tracker** — приложение для управления проектами и задачами на Jakarta EE и PostgreSQL.
 
-**Ручной запуск:** [подготовить БД, собрать WAR и развернуть в GlassFish без IDE](apps/jakarta-ee/README.md).
+**Запуск:** [через Docker Compose](apps/jakarta-ee/README.md#быстрый-запуск-через-docker-compose) или [вручную без IDE](apps/jakarta-ee/README.md#ручной-запуск).
 
 ## Структура репозитория
 
