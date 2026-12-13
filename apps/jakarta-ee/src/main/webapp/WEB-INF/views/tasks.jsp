@@ -22,12 +22,20 @@
         </div>
 
         <c:if test="${empty tasks}">В этом проекте пока нет задач</c:if>
+        <c:url var="completedUrl" value="/tasks/completed"/>
         <ul class="item-list">
             <c:forEach var="task" items="${tasks}">
-                <li>
+                <li class="task-item">
+                    <form class="checkbox-row" method="post" action="${completedUrl}">
+                        <input type="hidden" name="id" value="${task.id}">
+                        <input type="hidden" name="completed" value="${task.completed}">
+                        <input type="checkbox" aria-label="Задача выполнена"
+                            onchange="this.form.elements.namedItem('completed').value = String(this.checked); this.form.requestSubmit();"
+                            <c:if test="${task.completed}">checked</c:if>>
+                    </form>
                     <div class="item-summary">
                         <c:out value="${task.name}"/>
-                        — <c:out value="${task.completed ? 'Выполнена' : 'Не завершена'}"/>
+                        — <c:out value="${task.completed ? 'Выполнена' : 'Не выполнена'}"/>
                     </div>
 
                     <div class="item-actions">

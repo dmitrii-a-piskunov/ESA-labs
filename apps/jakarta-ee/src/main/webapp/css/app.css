@@ -123,6 +123,10 @@ body {
     box-shadow: 0 2px 12px rgb(23 32 51 / 10%);
 }
 
+.item-list > .task-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
 .item-actions {
     display: flex;
     gap: 0.5rem;

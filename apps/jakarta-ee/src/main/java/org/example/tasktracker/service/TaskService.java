@@ -51,6 +51,18 @@ public class TaskService {
         return true;
     }
 
+    public Integer updateCompleted(Integer id, boolean completed) {
+        Task task = entityManager.find(Task.class, id);
+        if (task == null) {
+            return null;
+        }
+        
+        task.setCompleted(completed);
+
+        Integer projectId = task.getProject().getId();
+        return projectId;
+    }
+
     public Task findById(Integer id) {
         return entityManager.find(Task.class, id);
     }
