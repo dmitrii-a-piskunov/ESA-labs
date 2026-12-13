@@ -18,13 +18,26 @@ CREATE TABLE tasks (
 INSERT INTO projects (name, description, is_inbox)
 VALUES
     ('Входящие', 'Задачи без выбранного проекта', true),
-    ('Учеба', '', false)
+    ('Учеба', 'Лекции и практические занятия', false),
+    ('Дом', 'Бытовые дела на неделю', false),
+    ('Поездка', 'Подготовка к поездке на выходные', false),
+    ('Идеи', 'Пустой проект для новых задач', false)
 RETURNING id, name;
 
-INSERT INTO tasks (name, project_id)
-VALUES
-    ('Посмотреть лекцию', 2),
-    ('Сделать конспект по лекции', 2)
+INSERT INTO tasks (name, description, completed, project_id)
+SELECT sample.name, sample.description, sample.completed, project.id
+FROM (VALUES
+    ('Входящие', 'Разобрать заметки', 'Решить, какие заметки перенести в проекты', false),
+    ('Учеба', 'Посмотреть лекцию', 'Раздел об архитектуре Jakarta EE', true),
+    ('Учеба', 'Законспектировать лекцию', NULL, false),
+    ('Учеба', 'Подготовиться к практическому занятию', 'Повторить работу с JPA', false),
+    ('Дом', 'Составить список покупок', NULL, true),
+    ('Дом', 'Разобрать рабочий стол', NULL, false),
+    ('Поездка', 'Проверить расписание поездов', NULL, true),
+    ('Поездка', 'Выбрать маршрут прогулки', 'Отметить места на карте', false),
+    ('Поездка', 'Собрать рюкзак', NULL, false)
+) AS sample(project_name, name, description, completed)
+JOIN projects AS project ON project.name = sample.project_name
 RETURNING id, name, description, completed, project_id;
 
 SELECT * FROM projects;
