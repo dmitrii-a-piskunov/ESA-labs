@@ -59,6 +59,7 @@ public class TaskServlet extends HttpServlet {
 
         request.setAttribute("project", project);
         request.setAttribute("tasks", tasks);
+        request.setAttribute("projects", projectService.findAll());
         request.getRequestDispatcher("/WEB-INF/views/tasks.jsp")
                 .forward(request, response);
     }

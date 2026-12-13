@@ -1,0 +1,45 @@
+<%@ page pageEncoding="UTF-8" %>
+<nav class="project-sidebar" aria-label="Мои проекты">
+    <ul>
+        <li>
+            <a href="<c:url value='/projects'/>"
+                aria-current="${empty requestScope.project ? 'page' : 'false'}">Мои проекты</a>
+        </li>
+        <c:forEach var="menuProject" items="${projects}">
+            <c:url var="menuTasksUrl" value="/tasks">
+                <c:param name="projectId" value="${menuProject.id}"/>
+            </c:url>
+            <c:url var="menuEditUrl" value="/projects/edit">
+                <c:param name="id" value="${menuProject.id}"/>
+            </c:url>
+            <li class="project-sidebar-row">
+                <a href="${menuTasksUrl}"
+                    aria-current="${menuProject.id eq requestScope.project.id ? 'page' : 'false'}">
+                    <c:out value="${menuProject.name}"/>
+                </a>
+                <details class="project-sidebar-actions">
+                    <summary aria-label="Действия проекта «<c:out value='${menuProject.name}'/>»">
+                        <span aria-hidden="true">⋯</span>
+                    </summary>
+                    <div class="project-sidebar-action-links">
+                        <a href="${menuEditUrl}"><span aria-hidden="true">✎</span> Изменить</a>
+                        <c:if test="${not menuProject.inbox}">
+                            <c:url var="menuDeleteUrl" value="/projects/delete">
+                                <c:param name="id" value="${menuProject.id}"/>
+                            </c:url>
+                            <a class="project-sidebar-delete" href="${menuDeleteUrl}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>
+                                </svg>
+                                Удалить
+                            </a>
+                        </c:if>
+                    </div>
+                </details>
+            </li>
+        </c:forEach>
+    </ul>
+</nav>
+<script src="<c:url value='/js/project-sidebar.js'/>" defer></script>

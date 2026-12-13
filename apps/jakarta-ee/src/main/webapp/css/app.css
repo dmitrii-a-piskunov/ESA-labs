@@ -143,6 +143,16 @@ body {
     background: #e8edf5;
 }
 
+.empty-task-list {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: white;
+    box-shadow: 0 2px 12px rgb(23 32 51 / 10%);
+    color: #586579;
+    text-align: center;
+}
+
 .item-actions {
     display: flex;
     gap: 0.5rem;
@@ -208,4 +218,123 @@ body {
 .form-card button.button-danger:hover {
     background: #912018;
     border-color: #912018;
+}
+
+.list-page.tasks-layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    max-width: 76rem;
+    min-height: calc(100dvh - 7rem);
+}
+
+.project-sidebar {
+    align-self: stretch;
+    padding: 1rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 12px rgb(23 32 51 / 10%);
+}
+
+.project-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.project-sidebar li > a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.4rem;
+    color: #172033;
+    text-decoration: none;
+}
+
+.project-sidebar li > a:hover {
+    background: #e8edf5;
+}
+
+.project-sidebar li > a[aria-current="page"] {
+    background: #cdd9ed;
+}
+
+.project-sidebar li > a:focus-visible {
+    outline: 2px solid #204a87;
+    outline-offset: -2px;
+}
+
+.project-sidebar-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.25rem;
+}
+
+.project-sidebar-actions {
+    position: relative;
+}
+
+.project-sidebar-actions > summary {
+    display: grid;
+    place-items: center;
+    list-style: none;
+    width: 2.5rem;
+    min-height: 2.5rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+.project-sidebar-actions > summary::-webkit-details-marker {
+    display: none;
+}
+
+.project-sidebar-actions > summary:hover,
+.project-sidebar-actions[open] > summary {
+    background: #e8edf5;
+}
+
+.project-sidebar-action-links {
+    position: absolute;
+    z-index: 1;
+    inset-inline-end: 0;
+    min-width: max-content;
+    padding: 0.25rem;
+    border-radius: 0.4rem;
+    background: white;
+    box-shadow: 0 2px 12px rgb(23 32 51 / 18%);
+}
+
+.project-sidebar-action-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.4rem;
+    color: #172033;
+    text-decoration: none;
+}
+
+.project-sidebar-action-links a:hover {
+    background: #e8edf5;
+}
+
+.project-sidebar-action-links .project-sidebar-delete {
+    color: #b42318;
+}
+
+.project-sidebar-action-links .project-sidebar-delete:hover {
+    background: #fce8e6;
+}
+
+.project-sidebar-action-links svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+@media (max-width: 48rem) {
+    .list-page.tasks-layout {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
 }
