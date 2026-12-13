@@ -23,7 +23,8 @@ public class ProjectDeleteServlet extends HttpServlet {
         String idParam = request.getParameter("id");
 
         if (idParam == null) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Укажите id проекта");
+            request.setAttribute("errorMessage", "Укажите id проекта");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -31,18 +32,21 @@ public class ProjectDeleteServlet extends HttpServlet {
         try {
             id = Integer.parseInt(idParam);
         } catch (NumberFormatException e) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Некорректный id проекта");
+            request.setAttribute("errorMessage", "Некорректный id проекта");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
         if (id <= 0) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "id проекта должен быть положительным");
+            request.setAttribute("errorMessage", "id проекта должен быть положительным");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
         Project project = projectService.findById(id);
         if (project == null) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Проект не найден");
+            request.setAttribute("errorMessage", "Проект не найден");
+            response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
 
@@ -63,7 +67,8 @@ public class ProjectDeleteServlet extends HttpServlet {
         String idParam = request.getParameter("id");
 
         if (idParam == null) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Укажите id проекта");
+            request.setAttribute("errorMessage", "Укажите id проекта");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -71,18 +76,21 @@ public class ProjectDeleteServlet extends HttpServlet {
         try {
             id = Integer.parseInt(idParam);
         } catch (NumberFormatException e) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Некорректный id проекта");
+            request.setAttribute("errorMessage", "Некорректный id проекта");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
         if (id <= 0) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "id проекта должен быть положительным");
+            request.setAttribute("errorMessage", "id проекта должен быть положительным");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
         ProjectService.DeleteResult result = projectService.delete(id);
         if (result == ProjectService.DeleteResult.NOT_FOUND) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Проект не найден");
+            request.setAttribute("errorMessage", "Проект не найден");
+            response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
         if (result == ProjectService.DeleteResult.PROTECTED) {
