@@ -18,6 +18,18 @@
                     <c:param name="projectId" value="${project.id}"/>
                 </c:url>
                 <a href="${tasksUrl}"><c:out value="${project.name}"/></a>
+
+                <c:url var="editUrl" value="/projects/edit">
+                    <c:param name="id" value="${project.id}"/>
+                </c:url>
+                <a href="${editUrl}">Редактировать</a>
+
+                <c:if test="${not project.inbox}">
+                    <c:url var="deleteUrl" value="/projects/delete">
+                        <c:param name="id" value="${project.id}"/>
+                    </c:url>
+                    <a href="${deleteUrl}">Удалить</a>
+                </c:if>
             </li>
         </c:forEach>
     </ul>
