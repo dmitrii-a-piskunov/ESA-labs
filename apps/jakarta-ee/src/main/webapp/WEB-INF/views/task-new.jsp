@@ -10,6 +10,11 @@
 </head>
 <body>
     <main class="form-card">
+        <c:url var="tasksUrl" value="/tasks">
+            <c:param name="projectId" value="${project.id}"/>
+        </c:url>
+        <a class="form-back" href="${tasksUrl}"
+            aria-label="Отмена" title="Отмена">←</a>
         <h1>Новая задача</h1>
         <p>Проект: <c:out value="${project.name}"/></p>
         <form method="post">
@@ -19,11 +24,6 @@
             <textarea id="task-description" name="description"></textarea>
             <button type="submit">Создать задачу</button>
         </form>
-        
-        <c:url var="tasksUrl" value="/tasks">
-            <c:param name="projectId" value="${project.id}"/>
-        </c:url>
-        <a href="${tasksUrl}">Отмена</a>
     </main>
 </body>
 </html>

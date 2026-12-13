@@ -3,15 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/app.css">
     <title>Новый проект</title>
 </head>
 <body>
-    <form method="post" action="projects">
-        <label for="project-name">Название:</label>
-        <input id="project-name" type="text" name="name" required>
-        <label for="project-description">Описание:</label>
-        <textarea id="project-description" name="description"></textarea>
-        <button type="submit">Создать</button>
-    </form>
+    <main class="form-card">
+        <a class="form-back" href="projects" aria-label="Отмена" title="Отмена">←</a>
+        <h1>Новый проект</h1>
+        <form method="post" action="projects">
+            <label for="project-name">Название:</label>
+            <input id="project-name" type="text" name="name" required>
+            <label for="project-description">Описание:</label>
+            <textarea id="project-description" name="description"></textarea>
+            <button type="submit">Создать</button>
+        </form>
+    </main>
 </body>
 </html>

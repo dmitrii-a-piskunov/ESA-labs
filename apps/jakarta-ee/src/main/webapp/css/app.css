@@ -22,7 +22,41 @@ body {
 
 .form-card textarea {
     resize: vertical;
-    min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
+}
+
+.form-back {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #e8edf5;
+    color: #172033;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.form-back:hover {
+    background: #dbe4f2;
+}
+
+.form-card input[type="text"],
+.form-card textarea {
+    min-width: 0;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #8794a8;
+    border-radius: 0.4rem;
+    font: inherit;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checkbox-row input {
+    margin: 0;
 }

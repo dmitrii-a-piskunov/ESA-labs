@@ -10,6 +10,11 @@
 </head>
 <body>
     <main class="form-card">
+        <c:url var="tasksUrl" value="/tasks">
+            <c:param name="projectId" value="${task.project.id}"/>
+        </c:url>
+        <a class="form-back" href="${tasksUrl}"
+            aria-label="Отмена" title="Отмена">←</a>
         <h1>Редактировать задачу</h1>
         <form method="post">
             <label for="task-name">Название:</label>
@@ -17,15 +22,13 @@
                 value="<c:out value='${task.name}'/>" required>
             <label for="task-description">Описание:</label>
             <textarea id="task-description" name="description"><c:out value='${task.description}'/></textarea>
-            <input id="task-completed" type="checkbox" name="completed" value="true"
-                <c:if test="${task.completed}">checked</c:if>>
-            <label for="task-completed">Выполнена</label>
+            <div class="checkbox-row">
+                <input id="task-completed" type="checkbox" name="completed" value="true"
+                    <c:if test="${task.completed}">checked</c:if>>
+                <label for="task-completed">Выполнена</label>
+            </div>
             <button type="submit">Сохранить</button>
         </form>
-        <c:url var="tasksUrl" value="/tasks">
-            <c:param name="projectId" value="${task.project.id}"/>
-        </c:url>
-        <a href="${tasksUrl}">Отмена</a>
     </main>
 </body>
 </html>
