@@ -25,19 +25,31 @@
         <ul class="item-list">
             <c:forEach var="task" items="${tasks}">
                 <li>
-                    <c:out value="${task.name}"/>
-                    — <c:out value="${task.completed ? 'Выполнена' : 'Не завершена'}"/>
+                    <div class="item-summary">
+                        <c:out value="${task.name}"/>
+                        — <c:out value="${task.completed ? 'Выполнена' : 'Не завершена'}"/>
+                    </div>
 
-                    <div class="list-actions">
+                    <div class="item-actions">
                         <c:url var="editUrl" value="/tasks/edit">
                             <c:param name="id" value="${task.id}"/>
                         </c:url>
-                        <a href="${editUrl}">Редактировать</a>
+                        <a class="icon-action" href="${editUrl}"
+                            aria-label="Редактировать" title="Редактировать">
+                            <span aria-hidden="true">✎</span>
+                        </a>
 
                         <c:url var="deleteUrl" value="/tasks/delete">
                             <c:param name="id" value="${task.id}"/>
                         </c:url>
-                        <a href="${deleteUrl}">Удалить</a>
+                        <a class="icon-action icon-action-danger" href="${deleteUrl}"
+                            aria-label="Удалить" title="Удалить">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>
+                            </svg>
+                        </a>
                     </div>
                 </li>
             </c:forEach>
