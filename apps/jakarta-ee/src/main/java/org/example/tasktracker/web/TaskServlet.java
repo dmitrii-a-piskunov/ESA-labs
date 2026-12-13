@@ -3,11 +3,13 @@ package org.example.tasktracker.web;
 import java.io.IOException;
 import java.util.List;
 
+import org.example.tasktracker.model.Project;
 import org.example.tasktracker.model.Task;
 import org.example.tasktracker.service.ProjectService;
 import org.example.tasktracker.service.TaskService;
 
 import jakarta.ejb.EJB;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -22,7 +24,7 @@ public class TaskServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws IOException {
+            throws ServletException, IOException {
         String projectIdParam = request.getParameter("projectId");
         
         if (projectIdParam == null) {
@@ -46,7 +48,8 @@ public class TaskServlet extends HttpServlet {
             return;
         }
 
-        if (projectService.findById(projectId) == null) {
+        Project project = projectService.findById(projectId);
+        if (project == null) {
             request.setAttribute("errorMessage", "Проект не найден");
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
@@ -54,15 +57,9 @@ public class TaskServlet extends HttpServlet {
 
         List<Task> tasks = taskService.findByProjectId(projectId);
 
-        response.setContentType("text/plain;charset=UTF-8");
-        if (tasks.isEmpty()) {
-            response.getWriter().println("В этом проекте пока нет задач");
-            return;
-        }
-        
-        for (Task task : tasks) {
-            String statusLabel = task.isCompleted() ? "Выполнена" : "Не завершена";
-            response.getWriter().println(task.getId() + " - " + task.getName() + " - " + statusLabel);
-        }
+        request.setAttribute("project", project);
+        request.setAttribute("tasks", tasks);
+        request.getRequestDispatcher("/WEB-INF/views/tasks.jsp")
+                .forward(request, response);
     }
 }
