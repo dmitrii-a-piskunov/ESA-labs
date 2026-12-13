@@ -127,20 +127,35 @@ body {
     grid-template-columns: auto minmax(0, 1fr) auto;
 }
 
-.project-link {
-    display: inline-block;
-    box-sizing: border-box;
-    max-width: 100%;
-    padding: 0.4rem 0.6rem;
-    border-radius: 0.4rem;
-    color: #204a87;
-    font-weight: 600;
-    text-underline-offset: 0.18em;
+.project-card {
+    position: relative;
 }
 
-.project-link:hover,
-.project-link:focus-visible {
-    background: #e8edf5;
+.project-card:hover {
+    background: #f7f9fc;
+}
+
+.project-link {
+    color: #204a87;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+}
+
+.project-link:focus-visible::after {
+    outline: 2px solid #204a87;
+    outline-offset: -2px;
+}
+
+.project-card .icon-action {
+    position: relative;
+    z-index: 1;
 }
 
 .empty-task-list {

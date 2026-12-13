@@ -17,14 +17,13 @@
 
         <ul class="item-list">
             <c:forEach var="project" items="${projects}">
-                <li>
+                <li class="project-card">
                     <div class="item-summary">
                         <c:url var="tasksUrl" value="/tasks">
                             <c:param name="projectId" value="${project.id}"/>
                         </c:url>
                         <a class="project-link" href="${tasksUrl}">
                             <c:out value="${project.name}"/>
-                            <span aria-hidden="true">→</span>
                         </a>
                     </div>
 
