@@ -25,8 +25,12 @@
             <textarea id="task-description" name="description"><c:out value='${task.description}'/></textarea>
             <div class="checkbox-row">
                 <input id="task-completed" type="checkbox" name="completed" value="true"
+                    aria-label="Задача выполнена"
                     <c:if test="${task.completed}">checked</c:if>>
-                <label for="task-completed">Выполнена</label>
+                <label for="task-completed">
+                    <span class="status-incomplete">Не выполнена</span>
+                    <span class="status-complete">Выполнена</span>
+                </label>
             </div>
             <button type="submit">Сохранить</button>
         </form>

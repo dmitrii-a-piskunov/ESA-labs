@@ -76,8 +76,26 @@ body {
     gap: 0.5rem;
 }
 
-.checkbox-row input {
+.checkbox-row input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
     margin: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.checkbox-row label {
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-row .status-complete,
+.checkbox-row input:checked + label .status-incomplete {
+    display: none;
+}
+
+.checkbox-row input:checked + label .status-complete {
+    display: inline;
 }
 
 .list-page {
