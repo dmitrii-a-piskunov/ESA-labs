@@ -20,4 +20,13 @@ public class ProjectService {
     public List<Project> findAll() {
         return projectRepository.findAll(Sort.by("id"));
     }
+
+    @Transactional
+    public void create(String name, String description) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Название проекта обязательно");
+        }
+        Project project = new Project(name.strip(), description);
+        projectRepository.save(project);
+    }
 }

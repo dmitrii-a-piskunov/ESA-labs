@@ -8,6 +8,7 @@
 <body>
     <main>
         <h1>Мои проекты</h1>
+        <a th:href="@{/projects/new}">Новый проект</a>
         <ul>
             <li th:each="project : ${projects}" th:text="${project.name}"></li>
         </ul>
