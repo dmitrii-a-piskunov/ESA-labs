@@ -32,12 +32,15 @@
                         <form class="checkbox-row" method="post" action="${completedUrl}">
                             <input type="hidden" name="id" value="${task.id}">
                             <input type="hidden" name="completed" value="${task.completed}">
-                            <input type="checkbox" aria-label="Задача выполнена"
+                            <input id="task-completed-${task.id}" type="checkbox"
+                                aria-label="Задача выполнена: <c:out value='${task.name}'/>"
                                 onchange="this.form.elements.namedItem('completed').value = String(this.checked); this.form.requestSubmit();"
                                 <c:if test="${task.completed}">checked</c:if>>
                         </form>
                         <div class="item-summary">
-                            <c:out value="${task.name}"/>
+                            <label class="task-toggle" for="task-completed-${task.id}">
+                                <c:out value="${task.name}"/>
+                            </label>
                         </div>
 
                         <div class="item-actions">

@@ -125,13 +125,30 @@ body {
 
 .item-list > .task-item {
     grid-template-columns: auto minmax(0, 1fr) auto;
+    position: relative;
+    isolation: isolate;
+}
+
+.task-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.task-item .checkbox-row input[type="checkbox"],
+.task-item .icon-action {
+    position: relative;
+    z-index: 1;
 }
 
 .project-card {
     position: relative;
 }
 
-.project-card:hover {
+.project-card:hover,
+.task-item:hover {
     background: #f7f9fc;
 }
 
