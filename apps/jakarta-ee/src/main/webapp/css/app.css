@@ -23,7 +23,6 @@ body {
 .form-card textarea {
     resize: vertical;
     max-width: 100%;
-    box-sizing: border-box;
 }
 
 .form-back {
@@ -34,8 +33,13 @@ body {
     border-radius: 50%;
     background: #e8edf5;
     color: #172033;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
+    line-height: 1;
     text-decoration: none;
+}
+
+.form-back > span {
+    transform: translateY(-1px);
 }
 
 .form-back:hover {
@@ -49,6 +53,9 @@ body {
     border: 1px solid #8794a8;
     border-radius: 0.4rem;
     font: inherit;
+    box-sizing: border-box;
+    line-height: 1.4;
+    min-height: calc(1.4em + 1.2rem + 2px);
 }
 
 .checkbox-row {

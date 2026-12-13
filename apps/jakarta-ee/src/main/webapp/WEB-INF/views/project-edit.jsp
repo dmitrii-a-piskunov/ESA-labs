@@ -10,8 +10,9 @@
 </head>
 <body>
     <main class="form-card">
-        <a class="form-back" href="<c:url value='/projects'/>" 
-        aria-label="Отмена" title="Отмена">←</a>
+        <a class="form-back" href="<c:url value='/projects'/>" aria-label="Отмена" title="Отмена">
+            <span aria-hidden="true">←</span>
+        </a>
         <h1>Редактировать проект</h1>
         <form method="post">
             <label for="project-name">Название:</label>

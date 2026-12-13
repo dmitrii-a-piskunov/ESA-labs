@@ -13,8 +13,9 @@
         <c:url var="tasksUrl" value="/tasks">
             <c:param name="projectId" value="${task.project.id}"/>
         </c:url>
-        <a class="form-back" href="${tasksUrl}"
-            aria-label="Отмена" title="Отмена">←</a>
+        <a class="form-back" href="${tasksUrl}" aria-label="Отмена" title="Отмена">
+            <span aria-hidden="true">←</span>
+        </a>
         <h1>Редактировать задачу</h1>
         <form method="post">
             <label for="task-name">Название:</label>
