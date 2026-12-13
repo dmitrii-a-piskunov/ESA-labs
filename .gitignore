@@ -2,3 +2,4 @@
 /local-docs/
 target/
 /apps/jakarta-ee/.env
+/apps/spring/.env

@@ -1,0 +1,25 @@
+name: 6131-piskunov-dmitrii-esa-lab02
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: task_tracker_spring
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the local .env file}
+      TASK_TRACKER_APP_PASSWORD: ${TASK_TRACKER_APP_PASSWORD:?Set TASK_TRACKER_APP_PASSWORD in the local .env file}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - ./db/docker-app-role.sql:/docker-entrypoint-initdb.d/20-app-role.sql:ro
+      - ./db/grant-app.sql:/opt/task-tracker/grant-app.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "task_tracker_spring"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  postgres-data:
