@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мои проекты</title>
+</head>
+<body>
+    <main>
+        <h1>Мои проекты</h1>
+        <ul>
+            <li th:each="project : ${projects}" th:text="${project.name}"></li>
+        </ul>
+    </main>
+</body>
+</html>
