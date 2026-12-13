@@ -36,19 +36,19 @@ public class TaskService {
         return true;
     }
 
-    public boolean update(Integer id, String name, String description, boolean completed) {
+    public Integer update(Integer id, String name, String description, boolean completed) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название задачи обязательно");
         }
         Task task = entityManager.find(Task.class, id);
         if (task == null) {
-            return false;
+            return null;
         }
 
         task.setName(name.strip());
         task.setDescription(description);
         task.setCompleted(completed);
-        return true;
+        return task.getProject().getId();
     }
 
     public Integer updateCompleted(Integer id, boolean completed) {

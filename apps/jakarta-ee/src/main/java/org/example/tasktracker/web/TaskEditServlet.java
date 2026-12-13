@@ -100,14 +100,14 @@ public class TaskEditServlet extends HttpServlet {
         }
         boolean completed = "true".equals(completedParam);
 
-        boolean updated = taskService.update(id, name, description, completed);
+        Integer projectId = taskService.update(id, name, description, completed);
 
-        if (!updated) {
+        if (projectId == null) {
             request.setAttribute("errorMessage", "Задача не найдена");
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
 
-        response.sendRedirect(request.getContextPath() + "/tasks/edit?id=" + id);
+        response.sendRedirect(request.getContextPath() + "/tasks?projectId=" + projectId);
     }
 }
