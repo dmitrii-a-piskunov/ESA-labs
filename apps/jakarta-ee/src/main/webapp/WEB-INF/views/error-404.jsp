@@ -10,11 +10,9 @@
 </head>
 <body>
     <main class="form-card">
-        <a class="form-back" href="<c:url value='/projects'/>" aria-label="К списку проектов" title="К списку проектов">
-            <span aria-hidden="true">←</span>
-        </a>
         <h1>404 — Не найдено</h1>
         <p><c:out value="${requestScope.errorMessage}" default="Запрошенная страница или запись не найдена."/></p>
+        <a class="list-create" href="<c:url value='/projects'/>">К списку проектов</a>
     </main>
 </body>
 </html>

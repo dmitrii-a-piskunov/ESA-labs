@@ -13,7 +13,7 @@
         <h1>Задачи проекта <c:out value="${project.name}"/></h1>
         
         <div class="list-actions">
-            <a href="<c:url value='/projects'/>">К списку проектов</a>
+            <a class="list-create" href="<c:url value='/projects'/>">К списку проектов</a>
 
             <c:url var="newTaskUrl" value="/tasks/new">
                 <c:param name="projectId" value="${project.id}"/>
