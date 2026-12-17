@@ -1,6 +1,17 @@
 name: 6131-piskunov-dmitrii-esa-lab02
 
 services:
+  app:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/task_tracker_spring
+      TASK_TRACKER_APP_PASSWORD: ${TASK_TRACKER_APP_PASSWORD:?Set TASK_TRACKER_APP_PASSWORD in the local .env file}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8082:8082"
+
   db:
     image: postgres:18
     environment:
