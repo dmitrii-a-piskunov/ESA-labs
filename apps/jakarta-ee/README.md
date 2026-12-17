@@ -1,4 +1,15 @@
-# Практика №1 — Task Tracker
+# Практика №1 — Task Tracker (Jakarta EE)
+
+Веб-приложение для управления проектами и задачами на **Jakarta EE 11** (JPA, EJB, Servlets, JSP) и **PostgreSQL**.
+
+## Клонирование репозитория
+
+Если репозиторий ещё не скачан локально:
+
+```sh
+git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
+cd ESA-labs/apps/jakarta-ee
+```
 
 ## Быстрый запуск через Docker Compose
 
@@ -11,14 +22,8 @@
 
 ### Как запустить
 
-1. Запустить Docker, клонировать репозиторий и перейти в каталог приложения:
-
-   ```sh
-   git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
-   cd ESA-labs/apps/jakarta-ee
-   ```
-
-2. Создать файл `ESA-labs/apps/jakarta-ee/.env` с двумя случайными паролями. Выбрать команду для своей оболочки. Если файл уже есть, команда его не изменит.
+1. Запустить Docker и перейти в каталог `ESA-labs/apps/jakarta-ee`.
+2. Создать файл `.env` с двумя случайными паролями. Выбрать команду для своей оболочки. Если файл уже есть, команда его не изменит.
 
    **PowerShell:**
 
@@ -53,7 +58,7 @@
    docker compose logs -f app
    ```
 
-4. Дождаться в логах строки `Loading application task-tracker done` после финального запуска GlassFish и открыть [Мои проекты](http://localhost:8081/task-tracker/projects). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
+4. Дождаться в логах строки `Loading application task-tracker done` после финального запуска GlassFish и открыть [Мои проекты](http://localhost:8081/task-tracker/projects) (корень [http://localhost:8081/task-tracker/](http://localhost:8081/task-tracker/) автоматически перенаправляет на `/projects`). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
 
 ### Как остановить
 
@@ -63,13 +68,13 @@
 docker compose down
 ```
 
-Данные сохранятся в томе PostgreSQL. При первом запуске с пустым томом схема, демонстрационные данные и прикладная роль создаются автоматически.
+Данные сохранятся в томе PostgreSQL. При первом запуске с пустым томом схема ([db/init.sql](db/init.sql)), демонстрационные данные и прикладная роль ([db/docker-app-role.sql](db/docker-app-role.sql), [db/grant-app.sql](db/grant-app.sql)) создаются автоматически.
 
 ## Ручной запуск
 
-Без IDE (Windows, PowerShell).
+Без Docker и без IDE (Windows, PowerShell). При ручном запуске локальный GlassFish по умолчанию использует порт `8080` (в Docker Compose приложение проброшено на `8081`).
 
-## 1. Подготовить окружение
+### 1. Подготовить окружение
 
 - **JDK 25** — Eclipse Temurin; код собирается с `release=21`.
 - **Maven 3.10.2**.
@@ -79,7 +84,7 @@ docker compose down
 
 Проверить `java -version` и `mvn -version`. При необходимости настроить `JAVA_HOME`.
 
-## 2. Подготовить БД
+### 2. Подготовить БД
 
 1. Подключиться к PostgreSQL как администратор: `psql -h localhost -U postgres -d postgres`.
 2. Создать пустую БД и прикладную роль в `psql`:
@@ -101,7 +106,7 @@ docker compose down
 
    В DBeaver выполнить оба файла в том же порядке с подключением к `task_tracker` от имени администратора.
 
-## 3. Настроить GlassFish
+### 3. Настроить GlassFish
 
 1. Скопировать pgJDBC в `<GlassFish>/glassfish/domains/domain1/lib`. Заменить `domain1`, если используется другой домен.
 2. Запустить GlassFish (подставить путь установки). Если сервер уже запущен, перезапустить после добавления драйвера.
@@ -126,15 +131,16 @@ docker compose down
    Добавить последние пять параметров как свойства пула. Сохранить пул и проверить **Ping**.
 4. В **Resources → JDBC → JDBC Resources** создать `jdbc/TaskTracker`, выбрать пул `TaskTrackerPool` и назначить ресурс серверу (`server` для локального домена).
 
-## 4. Собрать и развернуть
+### 4. Собрать и развернуть
 
 1. Из `apps/jakarta-ee` выполнить `mvn clean package`.
 2. В [консоли GlassFish](http://localhost:4848) открыть **Applications → Deploy**, выбрать `target/task-tracker-0.1.0-SNAPSHOT.war`, задать **Context Root** `task-tracker`. Для обновления использовать **Redeploy**.
 
-## 5. Проверить
+## Что проверить
 
-- Открыть [Мои проекты](http://localhost:8080/task-tracker/projects): в чистой БД должно быть пять проектов.
-- Открыть [Учебу](http://localhost:8080/task-tracker/tasks?projectId=2): три задачи, одна выполнена. Для другого проекта подставить его ID или перейти по карточке.
-- Создать тестовый проект и задачу, изменить их, переключить галочку и обновить страницу, затем удалить тестовые записи.
+- **Docker Compose (`8081`):** [Мои проекты](http://localhost:8081/task-tracker/projects), [Учеба](http://localhost:8081/task-tracker/tasks?projectId=2).
+- **Ручной запуск на локальном GlassFish (`8080`):** [Мои проекты](http://localhost:8080/task-tracker/projects), [Учеба](http://localhost:8080/task-tracker/tasks?projectId=2).
+- В чистой БД должно быть пять проектов, в «Учебе» — три задачи (одна выполнена).
+- Создать тестовый проект и задачу, изменить их, переключить галочку и обновить страницу, затем удалить тестовые записи. Проверить, что проект «Входящие» защищён от удаления (`403`), а несуществующий ID отдаёт `404`.
 
-Если чтение работает, а создание — нет, проверить права на последовательности в [grant-app.sql](db/grant-app.sql). Лог сервера: `<GlassFish>/glassfish/domains/domain1/logs/server.log`.
+Если чтение работает, а создание — нет, проверить права на последовательности в [grant-app.sql](db/grant-app.sql). Лог локального сервера: `<GlassFish>/glassfish/domains/domain1/logs/server.log`.

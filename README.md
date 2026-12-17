@@ -6,13 +6,13 @@
 
 **Task Tracker** — приложение для управления проектами и задачами на Jakarta EE и PostgreSQL.
 
-**Запуск:** [через Docker Compose](apps/jakarta-ee/README.md#быстрый-запуск-через-docker-compose) или [вручную без IDE](apps/jakarta-ee/README.md#ручной-запуск).
+**Запуск:** [через Docker Compose](apps/jakarta-ee/README.md#быстрый-запуск-через-docker-compose) или [вручную](apps/jakarta-ee/README.md#ручной-запуск).
 
 ## Практика №2 — Spring
 
 **Task Tracker** — перенос приложения на стек Spring Boot, Spring Data JPA (Hibernate), Spring MVC (Thymeleaf) и PostgreSQL.
 
-**Запуск:** [через Docker Compose](apps/spring/README.md#быстрый-запуск-через-docker-compose) или [локально через Maven](apps/spring/README.md#локальный-запуск-для-разработки-и-тестов).
+**Запуск:** [через Docker Compose](apps/spring/README.md#быстрый-запуск-через-docker-compose) или [вручную](apps/spring/README.md#ручной-запуск).
 
 ## Структура репозитория
 

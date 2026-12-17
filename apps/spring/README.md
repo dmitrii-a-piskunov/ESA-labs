@@ -2,24 +2,28 @@
 
 Веб-приложение для управления проектами и задачами на **Spring Boot**, **Spring Data JPA (Hibernate)**, **Spring MVC (Thymeleaf)** и **PostgreSQL**.
 
+## Клонирование репозитория
+
+Если репозиторий ещё не скачан локально:
+
+```sh
+git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
+cd ESA-labs/apps/spring
+```
+
 ## Быстрый запуск через Docker Compose
 
 ### Что установить
 
 - **Git** — чтобы клонировать репозиторий.
-- **Docker Desktop** (Windows/macOS) или **Docker Engine с плагином Docker Compose** (Linux).
+- **Docker Desktop** (Windows/macOS) или **Docker Engine с плагином Docker Compose** (Linux). На Windows использовать режим Linux-контейнеров.
 
 Для первой сборки нужен интернет. Отдельно устанавливать JDK, Maven и PostgreSQL не нужно.
 
 ### Как запустить
 
-1. Запустить Docker и перейти в каталог приложения:
-
-   ```sh
-   cd ESA-labs/apps/spring
-   ```
-
-2. Создать локальный файл `ESA-labs/apps/spring/.env` с двумя случайными паролями (если файла ещё нет):
+1. Запустить Docker и перейти в каталог `ESA-labs/apps/spring`.
+2. Создать файл `.env` с двумя случайными паролями. Выбрать команду для своей оболочки. Если файл уже есть, команда его не изменит.
 
    **PowerShell:**
 
@@ -54,7 +58,7 @@
    docker compose logs -f app
    ```
 
-4. Дождаться в логах строки `Started TaskTrackerApplication` и открыть [Мои проекты](http://localhost:8082/). Закрыть просмотр логов можно через `Ctrl+C` — контейнеры продолжат работать.
+4. Дождаться в логах строки `Started TaskTrackerApplication` и открыть [Мои проекты](http://localhost:8082/projects) (корень [http://localhost:8082/](http://localhost:8082/) автоматически перенаправляет на `/projects`). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
 
 ### Как остановить
 
@@ -64,32 +68,76 @@
 docker compose down
 ```
 
-Данные сохранятся в томе PostgreSQL. При первом запуске с пустым томом схема, демонстрационные данные ([db/init.sql](db/init.sql)) и прикладная роль ([db/docker-app-role.sql](db/docker-app-role.sql), [db/grant-app.sql](db/grant-app.sql)) создаются автоматически.
+Данные сохранятся в томе PostgreSQL. При первом запуске с пустым томом схема ([db/init.sql](db/init.sql)), демонстрационные данные и прикладная роль ([db/docker-app-role.sql](db/docker-app-role.sql), [db/grant-app.sql](db/grant-app.sql)) создаются автоматически.
 
-## Локальный запуск для разработки и тестов
+## Ручной запуск
 
-Если нужно запускать Spring Boot локально без пересборки Docker-образа приложения (требуются JDK 21+ и Maven):
+Без Docker и без IDE (Windows, PowerShell). Приложение запускается на встроенном сервере Spring Boot (порт `8082`).
 
-1. Поднять только контейнер с PostgreSQL:
+### 1. Подготовить окружение
 
-   ```sh
-   docker compose up -d db
+- **JDK 25** — Eclipse Temurin; код собирается с `release=21`.
+- **Maven 3.10.2**.
+- **PostgreSQL 18.7** — с клиентом `psql` или DBeaver.
+
+Проверить `java -version` и `mvn -version`. При необходимости настроить `JAVA_HOME`.
+
+### 2. Подготовить БД
+
+1. Подключиться к локальному PostgreSQL как администратор: `psql -h localhost -U postgres -d postgres`.
+2. Создать пустую БД и прикладную роль в `psql`:
+
+   ```sql
+   CREATE DATABASE task_tracker_spring;
+   CREATE ROLE task_tracker_app LOGIN;
    ```
 
-2. Запустить приложение (подхватывает `.env` и подключается к `127.0.0.1:5433`):
+3. Задать пароль командой `\password task_tracker_app`, выйти через `\q`. Существующую роль повторно не создавать. Пароль не хранить в репозитории.
+4. Из `apps/spring` выполнить [init.sql](db/init.sql) **один раз, только в пустой БД**, затем [grant-app.sql](db/grant-app.sql):
 
-   ```sh
-   mvn spring-boot:run
+   ```powershell
+   $env:PGCLIENTENCODING = 'UTF8'
+   psql -h localhost -U postgres -d task_tracker_spring -v ON_ERROR_STOP=1 -f db/init.sql
+   # Продолжить только после успешной инициализации.
+   psql -h localhost -U postgres -d task_tracker_spring -v ON_ERROR_STOP=1 -f db/grant-app.sql
    ```
 
-3. При необходимости прогнать интеграционные тесты против запущенной БД PostgreSQL:
+   В DBeaver выполнить оба файла в том же порядке с подключением к `task_tracker_spring` от имени администратора.
 
-   ```sh
-   mvn test "-Dverify.postgres=true"
-   ```
+### 3. Собрать и запустить приложение
+
+В [application.properties](src/main/resources/application.properties) по умолчанию указан порт `5433` (порт контейнера PostgreSQL из `compose.yaml`). При подключении к **локальному** PostgreSQL на стандартном порту `5432` задайте переменные окружения и запустите приложение из `apps/spring`:
+
+```powershell
+$env:SPRING_DATASOURCE_URL = 'jdbc:postgresql://127.0.0.1:5432/task_tracker_spring'
+$env:TASK_TRACKER_APP_PASSWORD = '<пароль роли task_tracker_app>'
+mvn clean package
+java -jar target/task-tracker-spring-0.1.0-SNAPSHOT.jar
+```
+
+*(Либо вместо сборки JAR можно запустить напрямую через `mvn spring-boot:run`.)*
+
+### Гибридный режим (БД в Docker + приложение и тесты локально)
+
+Если PostgreSQL поднят через Docker Compose (`docker compose up -d db` на порту `5433`), то файл `.env` подхватывается автоматически, и достаточно выполнить из `apps/spring`:
+
+```powershell
+mvn spring-boot:run
+```
+
+Интеграционные тесты против запущенной БД PostgreSQL:
+
+```powershell
+mvn test "-Dverify.postgres=true"
+```
+
+*(Если используется локальный PostgreSQL на порту `5432`, предварительно задайте `$env:SPRING_DATASOURCE_URL` и `$env:TASK_TRACKER_APP_PASSWORD`, как в шаге 3.)*
 
 ## Что проверить
 
-- Открыть [http://localhost:8082/](http://localhost:8082/) — редирект на `/projects`, в чистой БД пять проектов.
-- Открыть проект «Учеба» — три задачи, одна выполнена; переключить чекбокс и обновить страницу.
-- Создать, отредактировать и удалить тестовый проект и задачу; проверить, что проект «Входящие» защищён от удаления (`403`), а несуществующий ID отдаёт `404`.
+- Открыть [Мои проекты](http://localhost:8082/projects) (или [корень](http://localhost:8082/), который перенаправляет на `/projects`): в чистой БД должно быть пять проектов.
+- Открыть [Учебу](http://localhost:8082/projects/2/tasks): три задачи, одна выполнена. Для другого проекта перейти по карточке или через боковое меню.
+- Создать тестовый проект и задачу, изменить их, переключить галочку и обновить страницу, затем удалить тестовые записи.
+- Проверить обработку ошибок: попытка открыть [удаление «Входящих»](http://localhost:8082/projects/1/delete) должна вернуть `403`, несуществующий проект [id=999](http://localhost:8082/projects/999/edit) — `404`, нечисловой идентификатор [id=abc](http://localhost:8082/projects/abc/edit) — `400`.
+
+Если чтение работает, а создание — нет, проверить права на последовательности в [grant-app.sql](db/grant-app.sql).
