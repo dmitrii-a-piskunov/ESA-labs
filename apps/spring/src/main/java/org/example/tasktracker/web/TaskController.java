@@ -29,6 +29,7 @@ public class TaskController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Проект не найден"));
         model.addAttribute("project", project);
         model.addAttribute("tasks", taskService.findByProjectId(projectId));
+        model.addAttribute("projects", projectService.findAll());
         return "tasks";
     }
 

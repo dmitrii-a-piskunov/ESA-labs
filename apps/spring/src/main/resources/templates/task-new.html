@@ -2,24 +2,29 @@
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
     <title>Новая задача</title>
 </head>
 <body>
-    <main>
+    <main class="form-card">
+        <a class="form-back"
+           th:href="@{/projects/{projectId}/tasks(projectId=${project.id})}"
+           aria-label="Отмена" title="Отмена">
+            <span aria-hidden="true">←</span>
+        </a>
         <h1>Новая задача</h1>
-        <p th:text="'Проект: ' + ${project.name}"></p>
-        <p th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+        <p>Проект: <span th:text="${project.name}"></span></p>
+        <p class="form-error" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
         <form method="post" th:action="@{/projects/{projectId}/tasks(projectId=${project.id})}">
-            <label for="task-name">Название</label>
+            <label for="task-name">Название:</label>
             <input id="task-name" name="name" type="text" th:value="${name}" required>
 
-            <label for="task-description">Описание</label>
+            <label for="task-description">Описание:</label>
             <textarea id="task-description" name="description" th:text="${description}"></textarea>
 
-            <button type="submit">Создать</button>
+            <button type="submit">Создать задачу</button>
         </form>
-        <a th:href="@{/projects/{projectId}/tasks(projectId=${project.id})}">Отмена</a>
     </main>
 </body>
 </html>

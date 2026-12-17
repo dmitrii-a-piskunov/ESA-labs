@@ -19,6 +19,11 @@ public class ProjectController {
         this.projectService = projectService;
     }
 
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/projects";
+    }
+
     @GetMapping("/projects")
     public String listProjects(Model model) {
         var projects = projectService.findAll();
