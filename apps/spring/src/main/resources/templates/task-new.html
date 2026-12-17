@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Новая задача</title>
+</head>
+<body>
+    <main>
+        <h1>Новая задача</h1>
+        <p th:text="'Проект: ' + ${project.name}"></p>
+        <p th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+        <form method="post" th:action="@{/projects/{projectId}/tasks(projectId=${project.id})}">
+            <label for="task-name">Название</label>
+            <input id="task-name" name="name" type="text" th:value="${name}" required>
+
+            <label for="task-description">Описание</label>
+            <textarea id="task-description" name="description" th:text="${description}"></textarea>
+
+            <button type="submit">Создать</button>
+        </form>
+        <a th:href="@{/projects/{projectId}/tasks(projectId=${project.id})}">Отмена</a>
+    </main>
+</body>
+</html>

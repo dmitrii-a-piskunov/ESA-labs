@@ -11,7 +11,7 @@
         <a th:href="@{/projects/new}">Новый проект</a>
         <ul>
             <li th:each="project : ${projects}">
-                <span th:text="${project.name}"></span>
+                <a th:href="@{/projects/{projectId}/tasks(projectId=${project.id})}" th:text="${project.name}"></a>
                 <a th:href="@{/projects/{id}/edit(id=${project.id})}">Редактировать</a>
                 <a th:if="${!project.inbox}" th:href="@{/projects/{id}/delete(id=${project.id})}">Удалить</a>
             </li>
