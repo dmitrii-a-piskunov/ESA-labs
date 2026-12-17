@@ -49,8 +49,8 @@
 3. Убедиться, что локальный порт `8081` свободен. Собрать и запустить контейнеры:
 
    ```sh
-   docker compose -p 6131-piskunov-dmitrii-esa-lab01 up -d --build
-   docker compose -p 6131-piskunov-dmitrii-esa-lab01 logs -f app
+   docker compose up -d --build
+   docker compose logs -f app
    ```
 
 4. Дождаться в логах строки `Loading application task-tracker done` после финального запуска GlassFish и открыть [Мои проекты](http://localhost:8081/task-tracker/projects). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
@@ -60,7 +60,7 @@
 Из `apps/jakarta-ee` выполнить:
 
 ```sh
-docker compose -p 6131-piskunov-dmitrii-esa-lab01 down
+docker compose down
 ```
 
 Данные сохранятся в томе PostgreSQL. При первом запуске с пустым томом схема, демонстрационные данные и прикладная роль создаются автоматически.

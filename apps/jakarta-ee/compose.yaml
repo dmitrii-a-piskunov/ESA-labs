@@ -1,3 +1,5 @@
+name: 6131-piskunov-dmitrii-esa-lab01
+
 services:
   app:
     build: .
