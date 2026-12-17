@@ -269,6 +269,25 @@ body {
     box-shadow: 0 2px 12px rgb(23 32 51 / 10%);
 }
 
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.25rem 0.75rem 0.85rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #e8edf5;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #172033;
+}
+
+.app-brand svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+}
+
 .project-sidebar ul {
     list-style: none;
     padding: 0;
