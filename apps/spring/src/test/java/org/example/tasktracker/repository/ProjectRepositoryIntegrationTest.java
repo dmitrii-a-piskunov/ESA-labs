@@ -1,6 +1,5 @@
 package org.example.tasktracker.repository;
 
-import org.example.tasktracker.model.Project;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.beans.factory.annotation.Autowired;
