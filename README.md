@@ -8,9 +8,11 @@
 
 **Запуск:** [через Docker Compose](apps/jakarta-ee/README.md#быстрый-запуск-через-docker-compose) или [вручную без IDE](apps/jakarta-ee/README.md#ручной-запуск).
 
-## Практика №2 — Spring *(в разработке)*
+## Практика №2 — Spring
 
-Перенос приложения **Task Tracker** на стек Spring Boot, Spring Data JPA (Hibernate) и Spring MVC (Thymeleaf) с отдельной БД PostgreSQL (`apps/spring/`).
+**Task Tracker** — перенос приложения на стек Spring Boot, Spring Data JPA (Hibernate), Spring MVC (Thymeleaf) и PostgreSQL.
+
+**Запуск:** [через Docker Compose](apps/spring/README.md#быстрый-запуск-через-docker-compose) или [локально через Maven](apps/spring/README.md#локальный-запуск-для-разработки-и-тестов).
 
 ## Структура репозитория
 
@@ -22,14 +24,16 @@ ESA-labs/
 └── apps/
     ├── jakarta-ee/        # Практика №1 — Task Tracker (Jakarta EE)
     │   ├── README.md      # Инструкция запуска
-    │   ├── pom.xml        # Сборка Maven
+    │   ├── pom.xml        # Сборка Maven (WAR)
+    │   ├── compose.yaml   # GlassFish + PostgreSQL (порт 8081)
     │   ├── db/            # Схема, демонстрационные данные и права
     │   └── src/           # Код приложения и веб-интерфейс
-    └── spring/            # Практика №2 — Task Tracker (Spring, в разработке)
-        ├── pom.xml        # Сборка Maven (Spring Boot)
-        ├── compose.yaml   # Отдельная БД PostgreSQL для практики №2
+    └── spring/            # Практика №2 — Task Tracker (Spring)
+        ├── README.md      # Инструкция запуска
+        ├── pom.xml        # Сборка Maven (Spring Boot JAR)
+        ├── compose.yaml   # Spring Boot + PostgreSQL (порт 8082)
         ├── db/            # Схема, демонстрационные данные и права
-        └── src/           # Код приложения, шаблоны и тесты
+        └── src/           # Код приложения, шаблоны Thymeleaf и тесты
 ```
 
 Каталоги следующих практик (REST, JMS) появятся по мере выполнения.
@@ -40,3 +44,7 @@ ESA-labs/
 
 - **Роль ИИ:** помощь с настройкой окружения и Docker Compose, ревью кода, проверка соответствия заданиям, подсказки по верстке и рутинным шаблонам, структурирование документации.
 - **Самостоятельная работа:** постановка архитектуры и предметной области, проектирование модели данных и сценариев работы, выбор решений, проверка работы приложений и анализ кода.
+
+## Товарные знаки
+
+Названия и логотипы Jakarta EE (Eclipse Foundation) и Spring (Broadcom) используются в интерфейсе исключительно в учебных целях для визуального различения версий приложений и не означают официального одобрения или сертификации со стороны правообладателей.
