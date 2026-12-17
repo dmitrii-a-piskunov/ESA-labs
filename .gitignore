@@ -1,5 +1,6 @@
 /practice-tasks/
 /local-docs/
+/.vscode/
 target/
 /apps/jakarta-ee/.env
 /apps/spring/.env
