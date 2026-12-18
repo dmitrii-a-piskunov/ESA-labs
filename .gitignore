@@ -4,3 +4,4 @@
 target/
 /apps/jakarta-ee/.env
 /apps/spring/.env
+/apps/rest/.env

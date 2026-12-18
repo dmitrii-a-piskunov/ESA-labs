@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <title>Удаление задачи</title>
+</head>
+<body>
+    <main class="form-card">
+        <a class="form-back"
+           th:href="@{/projects/{projectId}/tasks(projectId=${projectId})}"
+           aria-label="Отмена" title="Отмена">
+            <span aria-hidden="true">←</span>
+        </a>
+        <h1>Удаление задачи</h1>
+        <p>Задача «<span th:text="${task.name}"></span>» будет удалена безвозвратно. Это действие невозможно отменить.</p>
+        <form method="post" th:action="@{/tasks/{id}/delete(id=${task.id})}">
+            <button type="submit" class="button-danger">Удалить задачу</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <title>Мои проекты</title>
+</head>
+<body>
+    <main class="list-page tasks-layout">
+        <th:block th:replace="~{fragments/project-sidebar :: sidebar}"></th:block>
+        <section class="tasks-content">
+            <h1>Мои проекты</h1>
+            <a th:href="@{/projects/new}" class="list-create">Новый проект</a>
+
+            <ul class="item-list">
+                <li class="project-card" th:each="projectItem : ${projects}">
+                    <div class="item-summary">
+                        <a class="project-link"
+                           th:href="@{/projects/{projectId}/tasks(projectId=${projectItem.id})}"
+                           th:text="${projectItem.name}"></a>
+                    </div>
+
+                    <div class="item-actions">
+                        <a class="icon-action"
+                           th:href="@{/projects/{id}/edit(id=${projectItem.id})}"
+                           aria-label="Редактировать" title="Редактировать">
+                            <span aria-hidden="true">✎</span>
+                        </a>
+
+                        <a th:if="${!projectItem.inbox}"
+                           class="icon-action icon-action-danger"
+                           th:href="@{/projects/{id}/delete(id=${projectItem.id})}"
+                           aria-label="Удалить" title="Удалить">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>
+                            </svg>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
