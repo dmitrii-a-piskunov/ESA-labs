@@ -35,12 +35,14 @@ ESA-labs/
     │   ├── compose.yaml   # GlassFish + PostgreSQL (порт 8081)
     │   ├── db/            # Схема, демонстрационные данные и права
     │   └── src/           # Код приложения и веб-интерфейс
+    │
     ├── spring/            # Практика №2 — Task Tracker (Spring)
     │   ├── README.md      # Инструкция запуска
     │   ├── pom.xml        # Сборка Maven (Spring Boot JAR)
     │   ├── compose.yaml   # Spring Boot + PostgreSQL (порт 8082)
     │   ├── db/            # Схема, демонстрационные данные и права
     │   └── src/           # Код приложения, шаблоны Thymeleaf и тесты
+    │
     └── rest/              # Практика №3 — Task Tracker (Spring REST + XSLT)
         ├── README.md      # Сравнение технологий, REST API и инструкция запуска
         ├── pom.xml        # Сборка Maven (Spring Boot + Jackson XML)
