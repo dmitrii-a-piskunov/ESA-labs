@@ -31,32 +31,43 @@ public class TaskService {
     }
 
     @Transactional
-    public boolean create(Integer projectId, String name, String description) {
+    public Optional<Task> createTask(Integer projectId, String name, String description) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название задачи обязательно");
         }
         Project project = projectRepository.findById(projectId).orElse(null);
         if (project == null) {
-            return false;
+            return Optional.empty();
         }
         Task task = new Task(name.strip(), description, project);
-        taskRepository.save(task);
-        return true;
+        return Optional.of(taskRepository.save(task));
     }
 
     @Transactional
-    public Integer update(Integer id, String name, String description, boolean completed) {
+    public boolean create(Integer projectId, String name, String description) {
+        return createTask(projectId, name, description).isPresent();
+    }
+
+    @Transactional
+    public Optional<Task> updateTask(Integer id, String name, String description, boolean completed) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название задачи обязательно");
         }
         Task task = taskRepository.findById(id).orElse(null);
         if (task == null) {
-            return null;
+            return Optional.empty();
         }
         task.setName(name.strip());
         task.setDescription(description);
         task.setCompleted(completed);
-        return task.getProject().getId();
+        return Optional.of(task);
+    }
+
+    @Transactional
+    public Integer update(Integer id, String name, String description, boolean completed) {
+        return updateTask(id, name, description, completed)
+                .map(task -> task.getProject().getId())
+                .orElse(null);
     }
 
     @Transactional

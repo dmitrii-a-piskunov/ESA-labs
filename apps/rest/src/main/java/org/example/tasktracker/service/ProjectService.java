@@ -23,12 +23,12 @@ public class ProjectService {
     }
 
     @Transactional
-    public void create(String name, String description) {
+    public Project create(String name, String description) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название проекта обязательно");
         }
         Project project = new Project(name.strip(), description);
-        projectRepository.save(project);
+        return projectRepository.save(project);
     }
 
     @Transactional(readOnly = true)
@@ -37,17 +37,22 @@ public class ProjectService {
     }
 
     @Transactional
-    public boolean update(Integer id, String name, String description) {
+    public Optional<Project> updateProject(Integer id, String name, String description) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Название проекта обязательно"); 
+            throw new IllegalArgumentException("Название проекта обязательно");
         }
         Project project = projectRepository.findById(id).orElse(null);
         if (project == null) {
-            return false;
+            return Optional.empty();
         }
         project.setName(name.strip());
         project.setDescription(description);
-        return true;
+        return Optional.of(project);
+    }
+
+    @Transactional
+    public boolean update(Integer id, String name, String description) {
+        return updateProject(id, name, description).isPresent();
     }
 
     public enum DeleteResult {
