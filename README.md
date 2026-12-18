@@ -14,6 +14,13 @@
 
 **Запуск:** [через Docker Compose](apps/spring/README.md#быстрый-запуск-через-docker-compose) или [вручную](apps/spring/README.md#ручной-запуск).
 
+## Практика №3 — REST
+
+**Task Tracker** — RESTful веб-сервис на Spring REST с поддержкой JSON и XML в одних и тех же операциях и клиентским XSL-преобразованием XML-ответов.
+
+**Сравнение JAX-RS и Spring REST:** [выбор технологии](apps/rest/README.md#выбор-технологии-jax-rs-или-spring-rest).  
+**Запуск:** [через Docker Compose](apps/rest/README.md#быстрый-запуск-через-docker-compose) или [вручную](apps/rest/README.md#ручной-запуск).
+
 ## Структура репозитория
 
 ```text
@@ -28,15 +35,21 @@ ESA-labs/
     │   ├── compose.yaml   # GlassFish + PostgreSQL (порт 8081)
     │   ├── db/            # Схема, демонстрационные данные и права
     │   └── src/           # Код приложения и веб-интерфейс
-    └── spring/            # Практика №2 — Task Tracker (Spring)
-        ├── README.md      # Инструкция запуска
-        ├── pom.xml        # Сборка Maven (Spring Boot JAR)
-        ├── compose.yaml   # Spring Boot + PostgreSQL (порт 8082)
+    ├── spring/            # Практика №2 — Task Tracker (Spring)
+    │   ├── README.md      # Инструкция запуска
+    │   ├── pom.xml        # Сборка Maven (Spring Boot JAR)
+    │   ├── compose.yaml   # Spring Boot + PostgreSQL (порт 8082)
+    │   ├── db/            # Схема, демонстрационные данные и права
+    │   └── src/           # Код приложения, шаблоны Thymeleaf и тесты
+    └── rest/              # Практика №3 — Task Tracker (Spring REST + XSLT)
+        ├── README.md      # Сравнение технологий, REST API и инструкция запуска
+        ├── pom.xml        # Сборка Maven (Spring Boot + Jackson XML)
+        ├── compose.yaml   # Spring Boot + PostgreSQL (порт 8083)
         ├── db/            # Схема, демонстрационные данные и права
-        └── src/           # Код приложения, шаблоны Thymeleaf и тесты
+        └── src/           # REST API, XSL-шаблон, веб-интерфейс и тесты
 ```
 
-Каталоги следующих практик (REST, JMS) появятся по мере выполнения.
+Каталог следующей практики (JMS) появится по мере выполнения.
 
 ## Применение инструментов ИИ
 
