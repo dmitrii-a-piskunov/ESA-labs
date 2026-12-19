@@ -1,0 +1,67 @@
+name: 6131-piskunov-dmitrii-esa-lab04
+
+services:
+  app:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/task_tracker_jms
+      TASK_TRACKER_APP_PASSWORD: ${TASK_TRACKER_APP_PASSWORD:?Set TASK_TRACKER_APP_PASSWORD in the local .env file}
+      SPRING_ARTEMIS_BROKER_URL: tcp://broker:61616
+      SPRING_ARTEMIS_USER: artemis
+      SPRING_ARTEMIS_PASSWORD: ${ARTEMIS_PASSWORD:?Set ARTEMIS_PASSWORD in the local .env file}
+      SPRING_MAIL_HOST: mail
+      SPRING_MAIL_PORT: 1025
+      APP_NOTIFICATIONS_RECIPIENTS: ${APP_NOTIFICATIONS_RECIPIENTS:-admin@example.com,manager@example.com}
+    depends_on:
+      db:
+        condition: service_healthy
+      broker:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8084:8084"
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: task_tracker_jms
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the local .env file}
+      TASK_TRACKER_APP_PASSWORD: ${TASK_TRACKER_APP_PASSWORD:?Set TASK_TRACKER_APP_PASSWORD in the local .env file}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - ./db/docker-app-role.sql:/docker-entrypoint-initdb.d/20-app-role.sql:ro
+      - ./db/grant-app.sql:/opt/task-tracker/grant-app.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "task_tracker_jms"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  broker:
+    image: apache/activemq-artemis:latest-alpine
+    environment:
+      ARTEMIS_USER: artemis
+      ARTEMIS_PASSWORD: ${ARTEMIS_PASSWORD:?Set ARTEMIS_PASSWORD in the local .env file}
+    ports:
+      - "127.0.0.1:61616:61616"
+      - "127.0.0.1:8161:8161"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "61616"]
+      interval: 5s
+      timeout: 3s
+      retries: 18
+      start_period: 15s
+
+  mail:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  postgres-data:
