@@ -8,7 +8,6 @@
 
 ```sh
 git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
-cd ESA-labs/apps/spring
 ```
 
 ## Быстрый запуск через Docker Compose
@@ -22,7 +21,11 @@ cd ESA-labs/apps/spring
 
 ### Как запустить
 
-1. Запустить Docker и перейти в каталог `ESA-labs/apps/spring`.
+1. Запустить Docker. Из каталога, в который склонирован репозиторий (где находится папка `ESA-labs`), перейти в каталог приложения:
+
+   ```sh
+   cd ESA-labs/apps/spring
+   ```
 2. Создать файл `.env` с двумя случайными паролями. Выбрать команду для своей оболочки. Если файл уже есть, команда его не изменит.
 
    **PowerShell:**

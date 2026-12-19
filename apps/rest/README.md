@@ -36,7 +36,6 @@ RESTful веб-сервис на базе приложения из практи
 
 ```sh
 git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
-cd ESA-labs/apps/rest
 ```
 
 ## Быстрый запуск через Docker Compose
@@ -50,7 +49,11 @@ cd ESA-labs/apps/rest
 
 ### Как запустить
 
-1. Запустить Docker и перейти в каталог `ESA-labs/apps/rest`.
+1. Запустить Docker. Из каталога, в который склонирован репозиторий (где находится папка `ESA-labs`), перейти в каталог приложения:
+
+   ```sh
+   cd ESA-labs/apps/rest
+   ```
 2. Создать файл `.env` с двумя случайными паролями. Выбрать команду для своей оболочки. Если файл уже есть, команда его не изменит.
 
    **PowerShell:**
