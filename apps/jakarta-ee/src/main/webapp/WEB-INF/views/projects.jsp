@@ -6,13 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<c:url value='/css/app.css'/>">
-    <title>Мои проекты</title>
+    <title>Все проекты</title>
 </head>
 <body>
     <main class="list-page tasks-layout">
         <%@ include file="project-sidebar.jspf" %>
         <section class="tasks-content">
-            <h1>Мои проекты</h1>
+            <h1>Все проекты</h1>
             <a href="<c:url value='/project-new.html'/>" class="list-create">Новый проект</a>
 
             <ul class="item-list">

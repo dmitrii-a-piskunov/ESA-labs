@@ -1,5 +1,5 @@
 <%@ page pageEncoding="UTF-8" %>
-<nav class="project-sidebar" aria-label="Мои проекты">
+<nav class="project-sidebar" aria-label="Все проекты">
     <div class="app-brand app-brand-jakarta">
         <svg viewBox="6 4 174 166" fill="none" aria-hidden="true">
             <path d="M166.6 7.51801L126.616 51.3133C126.14 73.5093 120.785 107.042 97.223 137.591L131.971 146.303C189.924 91.648 166.6 7.51801 166.6 7.51801Z" fill="#FDB940"/>
@@ -9,11 +9,13 @@
         </svg>
         <span>jakarta-ee</span>
     </div>
-    <ul>
+    <ul class="sidebar-group">
         <li>
             <a href="<c:url value='/projects'/>"
-                aria-current="${empty requestScope.project ? 'page' : 'false'}">Мои проекты</a>
+                aria-current="${empty requestScope.project ? 'page' : 'false'}">Все проекты</a>
         </li>
+    </ul>
+    <ul>
         <c:forEach var="menuProject" items="${projects}">
             <c:url var="menuTasksUrl" value="/tasks">
                 <c:param name="projectId" value="${menuProject.id}"/>

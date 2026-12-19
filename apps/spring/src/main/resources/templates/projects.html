@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/app.css}">
-    <title>Мои проекты</title>
+    <title>Все проекты</title>
 </head>
 <body>
     <main class="list-page tasks-layout">
         <th:block th:replace="~{fragments/project-sidebar :: sidebar}"></th:block>
         <section class="tasks-content">
-            <h1>Мои проекты</h1>
+            <h1>Все проекты</h1>
             <a th:href="@{/projects/new}" class="list-create">Новый проект</a>
 
             <ul class="item-list">

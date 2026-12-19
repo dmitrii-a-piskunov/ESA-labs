@@ -13,8 +13,10 @@
             <body>
                 <main class="list-page">
                     <div class="list-actions" style="margin-bottom: 1rem;">
-                        <a class="list-create" href="/api/projects">Все проекты (API)</a>
                         <a class="list-create" href="/projects">Веб-интерфейс</a>
+                        <xsl:if test="not(projects)">
+                            <a class="list-create" href="/api/projects">Все проекты (API)</a>
+                        </xsl:if>
                     </div>
                     <xsl:apply-templates/>
                 </main>
