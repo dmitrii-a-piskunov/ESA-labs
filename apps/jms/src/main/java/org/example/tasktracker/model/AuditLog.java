@@ -1,6 +1,8 @@
 package org.example.tasktracker.model;
 
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -63,5 +65,9 @@ public class AuditLog {
 
     public Instant getChangedAt() {
         return changedAt;
+    }
+
+    public ZonedDateTime getChangedAtLocal() {
+        return changedAt.atZone(ZoneId.systemDefault());
     }
 }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <title>Журнал изменений</title>
+</head>
+<body>
+    <main class="list-page tasks-layout">
+        <th:block th:replace="~{fragments/project-sidebar :: sidebar}"></th:block>
+        <section class="tasks-content">
+            <h1>Журнал изменений</h1>
+
+            <p class="empty-task-list" th:if="${#lists.isEmpty(logs)}">
+                Записей в журнале пока нет. Создайте, измените или удалите проект или задачу.
+            </p>
+
+            <ul class="item-list" th:if="${!#lists.isEmpty(logs)}">
+                <li class="audit-item" th:each="entry : ${logs}">
+                    <div class="item-summary">
+                        <div class="audit-meta">
+                            <span class="audit-badge"
+                                  th:classappend="' audit-badge-' + ${#strings.toLowerCase(entry.changeType)}"
+                                  th:text="${entry.changeType}"></span>
+                            <strong th:text="${entry.entityType} + ' #' + ${entry.entityId}"></strong>
+                            <span class="audit-time"
+                                  th:text="${#temporals.format(entry.changedAtLocal, 'dd.MM.yyyy HH:mm:ss')}"></span>
+                        </div>
+                        <div class="audit-details" th:text="${entry.details}"></div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

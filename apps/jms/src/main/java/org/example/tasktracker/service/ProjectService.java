@@ -1,10 +1,13 @@
 package org.example.tasktracker.service;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
+import org.example.tasktracker.jms.EntityChangeEvent;
 import org.example.tasktracker.model.Project;
 import org.example.tasktracker.repository.ProjectRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,9 +15,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ProjectService {
     private final ProjectRepository projectRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
-    public ProjectService(ProjectRepository projectRepository) {
+    public ProjectService(ProjectRepository projectRepository, ApplicationEventPublisher eventPublisher) {
         this.projectRepository = projectRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional(readOnly = true)
@@ -28,7 +33,15 @@ public class ProjectService {
             throw new IllegalArgumentException("Название проекта обязательно");
         }
         Project project = new Project(name.strip(), description);
-        return projectRepository.save(project);
+        Project saved = projectRepository.save(project);
+        eventPublisher.publishEvent(new EntityChangeEvent(
+            "CREATE",
+            "Project",
+            saved.getId(),
+            saved.getName(),
+            "Создан проект: name=" + saved.getName() + ", description=" + saved.getDescription(),
+            Instant.now()));
+        return saved;
     }
 
     @Transactional(readOnly = true)
@@ -47,6 +60,13 @@ public class ProjectService {
         }
         project.setName(name.strip());
         project.setDescription(description);
+        eventPublisher.publishEvent(new EntityChangeEvent(
+            "UPDATE",
+            "Project",
+            project.getId(),
+            project.getName(),
+            "Обновлён проект: name=" + project.getName() + ", description=" + project.getDescription(),
+            Instant.now()));
         return Optional.of(project);
     }
 
@@ -73,6 +93,13 @@ public class ProjectService {
         }
 
         projectRepository.delete(project);
+        eventPublisher.publishEvent(new EntityChangeEvent(
+            "DELETE",
+            "Project",
+            project.getId(),
+            project.getName(),
+            "Удалён проект: name=" + project.getName(),
+            Instant.now()));
         return DeleteResult.DELETED;
     }
 }

@@ -9,14 +9,34 @@
             </svg>
             <span>spring · jms</span>
         </div>
-        <ul>
-            <li>
-                <a th:href="@{/projects}"
-                   th:attr="aria-current=${project == null ? 'page' : 'false'}">Мои проекты</a>
-            </li>
+        <ul class="sidebar-group">
             <li>
                 <a th:href="@{/api/projects}">REST API (XML/XSL)</a>
             </li>
+        </ul>
+        <ul class="sidebar-group">
+            <li>
+                <a class="sidebar-nav-link"
+                   th:href="@{/audit}"
+                   th:attr="aria-current=${activeNav == 'audit' ? 'page' : 'false'}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                        <path d="M3 3v5h5"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                    <span>Журнал изменений</span>
+                </a>
+            </li>
+        </ul>
+        <ul class="sidebar-group">
+            <li>
+                <a th:href="@{/projects}"
+                   th:attr="aria-current=${project == null and activeNav == null ? 'page' : 'false'}">Мои проекты</a>
+            </li>
+        </ul>
+        <ul>
             <li class="project-sidebar-row" th:each="menuProject : ${projects}">
                 <a th:href="@{/projects/{projectId}/tasks(projectId=${menuProject.id})}"
                    th:attr="aria-current=${project != null and menuProject.id == project.id ? 'page' : 'false'}"
