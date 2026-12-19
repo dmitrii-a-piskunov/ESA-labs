@@ -1,4 +1,4 @@
--- Run in task_tracker_spring after init.sql, as the schema owner or an administrator.
+-- Run in task_tracker_rest after init.sql, as the schema owner or an administrator.
 -- The task_tracker_app login role must already exist.
 BEGIN;
 

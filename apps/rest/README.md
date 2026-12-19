@@ -134,7 +134,7 @@ docker compose down
 
 ### 3. Собрать и запустить приложение
 
-В [application.properties](src/main/resources/application.properties) по умолчанию указан порт `5434` (порт контейнера PostgreSQL из `compose.yaml`). При подключении к **локальному** PostgreSQL на стандартном порту `5432` задайте переменные окружения и запустите приложение из `apps/rest`:
+В [application.properties](src/main/resources/application.properties) по умолчанию указан порт `5434` (порт контейнера PostgreSQL из `compose.yaml`). При подключении к **локальному** PostgreSQL на стандартном порту `5432` задать переменные окружения и запустить приложение из `apps/rest`:
 
 ```powershell
 $env:SPRING_DATASOURCE_URL = 'jdbc:postgresql://127.0.0.1:5432/task_tracker_rest'
@@ -158,7 +158,7 @@ mvn test "-Dverify.postgres=true"
 
 ### 1. XSL-преобразование в браузере
 
-> **Примечание по браузерам:** начиная с Google Chrome 158 встроенная поддержка клиентского XSLT удалена из браузера. Для просмотра XSL-страниц откройте ссылки ниже в **Firefox** или установите расширение **XSLT Polyfill** в Chrome.
+> **Примечание по браузерам:** начиная с Google Chrome 158 встроенная поддержка клиентского XSLT удалена из браузера. Для просмотра XSL-страниц открыть ссылки ниже в **Firefox** или установить расширение **XSLT Polyfill** в Chrome.
 
 - [Список проектов](http://localhost:8083/api/projects) — отображаются все проекты с переходами к карточке проекта и списку его задач.
 - [Проект «Учеба»](http://localhost:8083/api/projects/4), [Задачи проекта «Учеба»](http://localhost:8083/api/projects/4/tasks), [Задача #7](http://localhost:8083/api/tasks/7) — навигация между сущностями и списками.
@@ -167,18 +167,22 @@ mvn test "-Dverify.postgres=true"
 ### 2. JSON и XML через `curl` (PowerShell: `curl.exe`)
 
 ```powershell
+# На Windows в PowerShell переключить вывод консоли на UTF-8:
+chcp 65001 > $null
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
 # Чтение в XML (с <?xml-stylesheet ...?>) и в JSON
 curl.exe -i -H "Accept: application/xml" http://localhost:8083/api/projects
 curl.exe -i -H "Accept: application/json" http://localhost:8083/api/projects
 
 # Создание проекта в JSON (201 Created + Location)
-curl.exe -i -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{\"name\":\"REST JSON\",\"description\":\"Проверка\"}' http://localhost:8083/api/projects
+curl.exe -i -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{\"name\":\"REST JSON\",\"description\":\"Created via JSON\"}' http://localhost:8083/api/projects
 
 # Создание проекта в XML (201 Created + XML с XSL-заголовком)
-curl.exe -i -X POST -H "Content-Type: application/xml" -H "Accept: application/xml" -d "<project><name>REST XML</name><description>Check</description></project>" http://localhost:8083/api/projects
+curl.exe -i -X POST -H "Content-Type: application/xml" -H "Accept: application/xml" -d "<project><name>REST XML</name><description>Created via XML</description></project>" http://localhost:8083/api/projects
 
 # Создание, обновление и удаление задачи (подставить ID созданной задачи вместо 14)
-curl.exe -i -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{\"name\":\"Новая REST-задача\",\"description\":\"Описание\"}' http://localhost:8083/api/projects/4/tasks
+curl.exe -i -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{\"name\":\"New REST Task\",\"description\":\"Task description\"}' http://localhost:8083/api/projects/4/tasks
 curl.exe -i -X PUT -H "Content-Type: application/xml" -H "Accept: application/json" -d "<task><name>Updated Task</name><description>Done</description><completed>true</completed></task>" http://localhost:8083/api/tasks/14
 curl.exe -i -X DELETE http://localhost:8083/api/tasks/14
 

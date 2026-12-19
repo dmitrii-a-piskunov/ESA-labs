@@ -106,7 +106,7 @@ docker compose down
 
 ### 3. Собрать и запустить приложение
 
-В [application.properties](src/main/resources/application.properties) по умолчанию указан порт `5433` (порт контейнера PostgreSQL из `compose.yaml`). При подключении к **локальному** PostgreSQL на стандартном порту `5432` задайте переменные окружения и запустите приложение из `apps/spring`:
+В [application.properties](src/main/resources/application.properties) по умолчанию указан порт `5433` (порт контейнера PostgreSQL из `compose.yaml`). При подключении к **локальному** PostgreSQL на стандартном порту `5432` задать переменные окружения и запустить приложение из `apps/spring`:
 
 ```powershell
 $env:SPRING_DATASOURCE_URL = 'jdbc:postgresql://127.0.0.1:5432/task_tracker_spring'
@@ -131,7 +131,7 @@ mvn spring-boot:run
 mvn test "-Dverify.postgres=true"
 ```
 
-*(Если используется локальный PostgreSQL на порту `5432`, предварительно задайте `$env:SPRING_DATASOURCE_URL` и `$env:TASK_TRACKER_APP_PASSWORD`, как в шаге 3.)*
+*(Если используется локальный PostgreSQL на порту `5432`, предварительно задать `$env:SPRING_DATASOURCE_URL` и `$env:TASK_TRACKER_APP_PASSWORD`, как в шаге 3.)*
 
 ## Что проверить
 
