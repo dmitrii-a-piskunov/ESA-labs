@@ -35,12 +35,12 @@ public class ProjectService {
         Project project = new Project(name.strip(), description);
         Project saved = projectRepository.save(project);
         eventPublisher.publishEvent(new EntityChangeEvent(
-            "CREATE",
-            "Project",
-            saved.getId(),
-            saved.getName(),
-            "Создан проект: name=" + saved.getName() + ", description=" + saved.getDescription(),
-            Instant.now()));
+                "CREATE",
+                "Project",
+                saved.getId(),
+                saved.getName(),
+                "Создан проект: name=" + saved.getName() + ", description=" + saved.getDescription(),
+                Instant.now()));
         return saved;
     }
 
@@ -61,12 +61,12 @@ public class ProjectService {
         project.setName(name.strip());
         project.setDescription(description);
         eventPublisher.publishEvent(new EntityChangeEvent(
-            "UPDATE",
-            "Project",
-            project.getId(),
-            project.getName(),
-            "Обновлён проект: name=" + project.getName() + ", description=" + project.getDescription(),
-            Instant.now()));
+                "UPDATE",
+                "Project",
+                project.getId(),
+                project.getName(),
+                "Обновлён проект: name=" + project.getName() + ", description=" + project.getDescription(),
+                Instant.now()));
         return Optional.of(project);
     }
 
@@ -94,12 +94,12 @@ public class ProjectService {
 
         projectRepository.delete(project);
         eventPublisher.publishEvent(new EntityChangeEvent(
-            "DELETE",
-            "Project",
-            project.getId(),
-            project.getName(),
-            "Удалён проект: name=" + project.getName(),
-            Instant.now()));
+                "DELETE",
+                "Project",
+                project.getId(),
+                project.getName(),
+                "Удалён проект: name=" + project.getName(),
+                Instant.now()));
         return DeleteResult.DELETED;
     }
 }

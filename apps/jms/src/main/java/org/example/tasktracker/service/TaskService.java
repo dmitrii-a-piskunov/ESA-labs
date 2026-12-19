@@ -50,12 +50,12 @@ public class TaskService {
         Task task = new Task(name.strip(), description, project);
         Task saved = taskRepository.save(task);
         eventPublisher.publishEvent(new EntityChangeEvent(
-            "CREATE",
-            "Task",
-            saved.getId(),
-            saved.getName(),
-            "Создана задача: name=" + saved.getName() + ", projectId=" + project.getId() + ", description=" + saved.getDescription(),
-            Instant.now()));
+                "CREATE",
+                "Task",
+                saved.getId(),
+                saved.getName(),
+                "Создана задача: name=" + saved.getName() + ", projectId=" + project.getId() + ", description=" + saved.getDescription(),
+                Instant.now()));
         return Optional.of(saved);
     }
 
@@ -77,15 +77,15 @@ public class TaskService {
         task.setDescription(description);
         task.setCompleted(completed);
         eventPublisher.publishEvent(new EntityChangeEvent(
-            "UPDATE",
-            "Task",
-            task.getId(),
-            task.getName(),
-            "Обновлена задача: name=" + task.getName() + 
-            ", projectId=" + task.getProject().getId() + 
-            ", completed=" + task.isCompleted() + 
-            ", description=" + task.getDescription(),
-            Instant.now()));
+                "UPDATE",
+                "Task",
+                task.getId(),
+                task.getName(),
+                "Обновлена задача: name=" + task.getName()
+                        + ", projectId=" + task.getProject().getId()
+                        + ", completed=" + task.isCompleted()
+                        + ", description=" + task.getDescription(),
+                Instant.now()));
         return Optional.of(task);
     }
 
@@ -105,12 +105,12 @@ public class TaskService {
 
         task.setCompleted(completed);
         eventPublisher.publishEvent(new EntityChangeEvent(
-            "UPDATE",
-            "Task",
-            task.getId(),
-            task.getName(),
-            "Изменён статус задачи: name=" + task.getName() + ", completed=" + completed,
-            Instant.now()));
+                "UPDATE",
+                "Task",
+                task.getId(),
+                task.getName(),
+                "Изменён статус задачи: name=" + task.getName() + ", completed=" + completed,
+                Instant.now()));
 
         Integer projectId = task.getProject().getId();
         return projectId;
@@ -125,12 +125,12 @@ public class TaskService {
         Integer projectId = task.getProject().getId();
         taskRepository.delete(task);
         eventPublisher.publishEvent(new EntityChangeEvent(
-            "DELETE",
-            "Task",
-            task.getId(),
-            task.getName(),
-            "Удалена задача: name=" + task.getName() + ", projectId=" + projectId,
-            Instant.now()));
+                "DELETE",
+                "Task",
+                task.getId(),
+                task.getName(),
+                "Удалена задача: name=" + task.getName() + ", projectId=" + projectId,
+                Instant.now()));
         return projectId;
     }
 }

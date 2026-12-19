@@ -38,9 +38,9 @@ public class ProjectController {
 
     @PostMapping("/projects")
     public String createProject(
-        @RequestParam(name = "name", required = false) String name,
-        @RequestParam(name = "description", defaultValue = "") String description,
-        Model model) {
+            @RequestParam(name = "name", required = false) String name,
+            @RequestParam(name = "description", defaultValue = "") String description,
+            Model model) {
         try {
             projectService.create(name, description);
         } catch (IllegalArgumentException e) {

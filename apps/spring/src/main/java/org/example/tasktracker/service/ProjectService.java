@@ -39,7 +39,7 @@ public class ProjectService {
     @Transactional
     public boolean update(Integer id, String name, String description) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Название проекта обязательно"); 
+            throw new IllegalArgumentException("Название проекта обязательно");
         }
         Project project = projectRepository.findById(id).orElse(null);
         if (project == null) {
