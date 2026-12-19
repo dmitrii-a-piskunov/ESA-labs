@@ -21,6 +21,12 @@
 **Сравнение JAX-RS и Spring REST:** [выбор технологии](apps/rest/README.md#выбор-технологии-jax-rs-или-spring-rest).  
 **Запуск:** [через Docker Compose](apps/rest/README.md#быстрый-запуск-через-docker-compose) или [вручную](apps/rest/README.md#ручной-запуск).
 
+## Практика №4 — JMS
+
+**Task Tracker** — добавление асинхронного журналирования изменений в PostgreSQL (`audit_log`) и email-оповещений через тему (`Topic`) ActiveMQ Artemis и два независимых MDP-слушателя.
+
+**Запуск:** [через Docker Compose](apps/jms/README.md#быстрый-запуск-через-docker-compose) или [вручную](apps/jms/README.md#ручной-запуск).
+
 ## Структура репозитория
 
 ```text
@@ -43,15 +49,20 @@ ESA-labs/
     │   ├── db/            # Схема, демонстрационные данные и права
     │   └── src/           # Код приложения, шаблоны Thymeleaf и тесты
     │
-    └── rest/              # Практика №3 — Task Tracker (Spring REST + XSLT)
-        ├── README.md      # Сравнение технологий, REST API и инструкция запуска
-        ├── pom.xml        # Сборка Maven (Spring Boot + Jackson XML)
-        ├── compose.yaml   # Spring Boot + PostgreSQL (порт 8083)
-        ├── db/            # Схема, демонстрационные данные и права
-        └── src/           # REST API, XSL-шаблон, веб-интерфейс и тесты
+    ├── rest/              # Практика №3 — Task Tracker (Spring REST + XSLT)
+    │   ├── README.md      # Сравнение технологий, REST API и инструкция запуска
+    │   ├── pom.xml        # Сборка Maven (Spring Boot + Jackson XML)
+    │   ├── compose.yaml   # Spring Boot + PostgreSQL (порт 8083)
+    │   ├── db/            # Схема, демонстрационные данные и права
+    │   └── src/           # REST API, XSL-шаблон, веб-интерфейс и тесты
+    │
+    └── jms/               # Практика №4 — Task Tracker (Spring JMS + Mail)
+        ├── README.md      # Архитектура JMS и инструкция запуска
+        ├── pom.xml        # Сборка Maven (Spring Boot + Artemis + Mail)
+        ├── compose.yaml   # Spring Boot + PostgreSQL + Artemis + Mailpit (порт 8084)
+        ├── db/            # Схема (включая audit_log), данные и права
+        └── src/           # Публикация событий, MDP-слушатели, /audit, REST и UI
 ```
-
-Каталог следующей практики (JMS) появится по мере выполнения.
 
 ## Применение инструментов ИИ
 

@@ -161,7 +161,7 @@ mvn test "-Dverify.postgres=true"
 > **Примечание по браузерам:** начиная с Google Chrome 158 встроенная поддержка клиентского XSLT удалена из браузера. Для просмотра XSL-страниц откройте ссылки ниже в **Firefox** или установите расширение **XSLT Polyfill** в Chrome.
 
 - [Список проектов](http://localhost:8083/api/projects) — отображаются все проекты с переходами к карточке проекта и списку его задач.
-- [Проект «Учеба»](http://localhost:8083/api/projects/2), [Задачи проекта «Учеба»](http://localhost:8083/api/projects/2/tasks), [Задача #2](http://localhost:8083/api/tasks/2) — навигация между сущностями и списками.
+- [Проект «Учеба»](http://localhost:8083/api/projects/4), [Задачи проекта «Учеба»](http://localhost:8083/api/projects/4/tasks), [Задача #7](http://localhost:8083/api/tasks/7) — навигация между сущностями и списками.
 - [Несуществующий проект](http://localhost:8083/api/projects/999) — страница ошибки `404` через XSL-шаблон `<error>`.
 
 ### 2. JSON и XML через `curl` (PowerShell: `curl.exe`)
@@ -177,10 +177,10 @@ curl.exe -i -X POST -H "Content-Type: application/json" -H "Accept: application/
 # Создание проекта в XML (201 Created + XML с XSL-заголовком)
 curl.exe -i -X POST -H "Content-Type: application/xml" -H "Accept: application/xml" -d "<project><name>REST XML</name><description>Check</description></project>" http://localhost:8083/api/projects
 
-# Создание, обновление и удаление задачи (подставить ID созданной задачи вместо 10)
-curl.exe -i -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{\"name\":\"Новая REST-задача\",\"description\":\"Описание\"}' http://localhost:8083/api/projects/2/tasks
-curl.exe -i -X PUT -H "Content-Type: application/xml" -H "Accept: application/json" -d "<task><name>Updated Task</name><description>Done</description><completed>true</completed></task>" http://localhost:8083/api/tasks/10
-curl.exe -i -X DELETE http://localhost:8083/api/tasks/10
+# Создание, обновление и удаление задачи (подставить ID созданной задачи вместо 14)
+curl.exe -i -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{\"name\":\"Новая REST-задача\",\"description\":\"Описание\"}' http://localhost:8083/api/projects/4/tasks
+curl.exe -i -X PUT -H "Content-Type: application/xml" -H "Accept: application/json" -d "<task><name>Updated Task</name><description>Done</description><completed>true</completed></task>" http://localhost:8083/api/tasks/14
+curl.exe -i -X DELETE http://localhost:8083/api/tasks/14
 
 # Защита проекта «Входящие» (403 Forbidden)
 curl.exe -i -X DELETE -H "Accept: application/json" http://localhost:8083/api/projects/1

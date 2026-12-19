@@ -58,7 +58,7 @@ cd ESA-labs/apps/jakarta-ee
    docker compose logs -f app
    ```
 
-4. Дождаться в логах строки `Loading application task-tracker done` после финального запуска GlassFish и открыть [Мои проекты](http://localhost:8081/task-tracker/projects) (корень [http://localhost:8081/task-tracker/](http://localhost:8081/task-tracker/) автоматически перенаправляет на `/projects`). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
+4. Дождаться в логах строки `Loading application task-tracker done` после финального запуска GlassFish и открыть [Все проекты](http://localhost:8081/task-tracker/projects) (корень [http://localhost:8081/task-tracker/](http://localhost:8081/task-tracker/) автоматически перенаправляет на `/projects`). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
 
 ### Как остановить
 
@@ -138,9 +138,9 @@ docker compose down
 
 ## Что проверить
 
-- **Docker Compose (`8081`):** [Мои проекты](http://localhost:8081/task-tracker/projects), [Учеба](http://localhost:8081/task-tracker/tasks?projectId=2).
-- **Ручной запуск на локальном GlassFish (`8080`):** [Мои проекты](http://localhost:8080/task-tracker/projects), [Учеба](http://localhost:8080/task-tracker/tasks?projectId=2).
-- В чистой БД должно быть пять проектов, в «Учебе» — три задачи (одна выполнена).
+- **Docker Compose (`8081`):** [Все проекты](http://localhost:8081/task-tracker/projects), [Учеба](http://localhost:8081/task-tracker/tasks?projectId=4).
+- **Ручной запуск на локальном GlassFish (`8080`):** [Все проекты](http://localhost:8080/task-tracker/projects), [Учеба](http://localhost:8080/task-tracker/tasks?projectId=4).
+- В чистой БД должно быть шесть проектов, в «Учебе» — три задачи (одна выполнена), в «Работе» — пустой список.
 - Создать тестовый проект и задачу, изменить их, переключить галочку и обновить страницу, затем удалить тестовые записи. Проверить, что проект «Входящие» защищён от удаления (`403`), а несуществующий ID отдаёт `404`.
 
 Если чтение работает, а создание — нет, проверить права на последовательности в [grant-app.sql](db/grant-app.sql). Лог локального сервера: `<GlassFish>/glassfish/domains/domain1/logs/server.log`.
