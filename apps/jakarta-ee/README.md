@@ -54,14 +54,17 @@ git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
 
    Файл `.env` исключён из Git.
 
-3. Убедиться, что локальный порт `8081` свободен. Собрать и запустить контейнеры:
+3. Убедиться, что локальный порт свободен:
+   - `8081` — приложение.
+
+4. Собрать и запустить контейнеры:
 
    ```sh
    docker compose up -d --build
    docker compose logs -f app
    ```
 
-4. Дождаться в логах строки `Loading application task-tracker done` после финального запуска GlassFish и открыть [Все проекты](http://localhost:8081/task-tracker/projects) (корень [http://localhost:8081/task-tracker/](http://localhost:8081/task-tracker/) автоматически перенаправляет на `/projects`). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
+5. Дождаться в логах строки `Loading application task-tracker done` после финального запуска GlassFish и открыть [Все проекты](http://localhost:8081/task-tracker/projects) (корень [http://localhost:8081/task-tracker/](http://localhost:8081/task-tracker/) автоматически перенаправляет на `/projects`). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
 
 ### Как остановить
 

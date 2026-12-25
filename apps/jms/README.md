@@ -71,14 +71,14 @@ git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
    - `61616` и `8161` — ActiveMQ Artemis (JMS и веб-консоль);
    - `1025` и `8025` — Mailpit (SMTP и веб-почта для просмотра отправленных писем).
 
-   Собрать и запустить контейнеры:
+4. Собрать и запустить контейнеры:
 
    ```sh
    docker compose up -d --build
    docker compose logs -f app
    ```
 
-4. Дождаться в логах строки `Started TaskTrackerApplication` и открыть [Все проекты](http://localhost:8084/projects). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
+5. Дождаться в логах строки `Started TaskTrackerApplication` и открыть [Все проекты](http://localhost:8084/projects). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
 
 ### Как остановить
 

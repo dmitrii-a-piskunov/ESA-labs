@@ -54,14 +54,18 @@ git clone https://github.com/dmitrii-a-piskunov/ESA-labs.git
 
    Файл `.env` исключён из Git.
 
-3. Убедиться, что локальные порты `8082` (приложение) и `5433` (PostgreSQL) свободны. Собрать и запустить контейнеры:
+3. Убедиться, что локальные порты свободны:
+   - `8082` — приложение;
+   - `5433` — PostgreSQL.
+
+4. Собрать и запустить контейнеры:
 
    ```sh
    docker compose up -d --build
    docker compose logs -f app
    ```
 
-4. Дождаться в логах строки `Started TaskTrackerApplication` и открыть [Все проекты](http://localhost:8082/projects) (корень [http://localhost:8082/](http://localhost:8082/) автоматически перенаправляет на `/projects`). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
+5. Дождаться в логах строки `Started TaskTrackerApplication` и открыть [Все проекты](http://localhost:8082/projects) (корень [http://localhost:8082/](http://localhost:8082/) автоматически перенаправляет на `/projects`). Закрыть просмотр логов через `Ctrl+C` — контейнеры продолжат работать.
 
 ### Как остановить
 
